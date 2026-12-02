@@ -3,6 +3,7 @@ import { Bricolage_Grotesque, Hanken_Grotesk, Instrument_Serif } from "next/font
 import { CookieBanner } from "@/components/layout/cookie-banner";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import { MobileCta } from "@/components/layout/mobile-cta";
 import { ScrollManager } from "@/components/layout/scroll-manager";
 import { SkipLink } from "@/components/layout/skip-link";
 import { site } from "@/data/site";
@@ -67,6 +68,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main id="content">{children}</main>
         <Footer />
         <CookieBanner />
+        <MobileCta />
       </body>
     </html>
   );

@@ -4,10 +4,10 @@ import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
   title: "Cookie Policy",
-  description: "Draft cookie notice for AuraRush. A preference is stored on your device. Analytics are not loaded.",
+  description: "What AuraRush stores on your device: one cookie choice. No analytics are loaded.",
   path: "/cookies",
 });
 
 export default function CookiesPage() {
-  return <LegalDocument title={legalPages.cookies.title} pathLabel="Cookies" sections={legalPages.cookies.sections} />;
+  return <LegalDocument title={legalPages.cookies.title} intro="What we store on your device." pathLabel="Cookies" sections={legalPages.cookies.sections} />;
 }

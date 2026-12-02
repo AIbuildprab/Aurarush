@@ -64,7 +64,7 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-line">
-        <div className="container-wide py-6 text-sm text-muted">
+        <div className="container-wide pt-6 pb-24 text-sm text-muted lg:pb-6">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <p>© 2026 AuraRush. All rights reserved.</p>
             <ul className="flex flex-wrap gap-x-6 gap-y-1">

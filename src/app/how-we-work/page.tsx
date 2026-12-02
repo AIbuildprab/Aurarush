@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
   title: "How we work",
-  description: "A written scope, a pilot with every output reviewed, and a cost agreed before work starts.",
+  description: "A call, a written plan with the price, then we build it and show you each step.",
   path: "/how-we-work",
 });
 

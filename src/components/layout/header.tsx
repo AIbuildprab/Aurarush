@@ -15,27 +15,47 @@ function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-export function Header() {
+/** What each Company link is for, shown under its name in the menu. */
+const companyLinks = [
+  { href: "/about", label: "About", text: "Who we are and where we work" },
+  { href: "/how-we-work", label: "How we work", text: "Four steps, from first call to results" },
+  { href: "/trust", label: "Our promises", text: "What you can hold us to" },
+  { href: "/contact", label: "Contact", text: "Send us a message" },
+] as const;
+
+/**
+ * A header menu that opens on hover or click, and closes on Escape, an outside click or a page change.
+ * It is keyed to the page it was opened on, so navigating closes it without an effect.
+ */
+function Dropdown({
+  label,
+  current,
+  widthClass,
+  children,
+}: {
+  label: string;
+  current: boolean;
+  widthClass: string;
+  children: (close: () => void) => React.ReactNode;
+}) {
   const pathname = usePathname();
-  // Menus are keyed to the page they were opened on, so navigating closes them without an effect.
-  const [servicesPath, setServicesPath] = useState<string | null>(null);
-  const [mobilePath, setMobilePath] = useState<string | null>(null);
-  const servicesOpen = servicesPath === pathname;
-  const mobileOpen = mobilePath === pathname;
-  const menuRef = useRef<HTMLDivElement>(null);
+  const [openPath, setOpenPath] = useState<string | null>(null);
+  const open = openPath === pathname;
+  const rootRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const panelId = useId();
+  const close = () => setOpenPath(null);
 
   useEffect(() => {
-    if (!servicesOpen) return;
+    if (!open) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setServicesPath(null);
+        setOpenPath(null);
         buttonRef.current?.focus();
       }
     };
     const onPointer = (event: MouseEvent) => {
-      if (!menuRef.current?.contains(event.target as Node)) setServicesPath(null);
+      if (!rootRef.current?.contains(event.target as Node)) setOpenPath(null);
     };
     document.addEventListener("keydown", onKey);
     document.addEventListener("mousedown", onPointer);
@@ -43,7 +63,36 @@ export function Header() {
       document.removeEventListener("keydown", onKey);
       document.removeEventListener("mousedown", onPointer);
     };
-  }, [servicesOpen]);
+  }, [open]);
+
+  return (
+    <div ref={rootRef} className="relative" onMouseEnter={() => setOpenPath(pathname)} onMouseLeave={close}>
+      <button
+        ref={buttonRef}
+        type="button"
+        className="nav-link"
+        aria-expanded={open}
+        aria-controls={panelId}
+        aria-current={current ? "page" : undefined}
+        onClick={() => setOpenPath(pathname)}
+      >
+        {label}
+        <ChevronDown className={cn("size-4 transition-transform", open && "rotate-180")} aria-hidden="true" />
+      </button>
+      {open ? (
+        <div id={panelId} role="menu" aria-label={label} className={cn("absolute top-full left-1/2 -translate-x-1/2 pt-3", widthClass)}>
+          <div className="rounded-2xl border border-line-strong bg-surface p-3 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.7)]">{children(close)}</div>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+export function Header() {
+  const pathname = usePathname();
+  // The phone menu is keyed to the page it was opened on, so navigating closes it without an effect.
+  const [mobilePath, setMobilePath] = useState<string | null>(null);
+  const mobileOpen = mobilePath === pathname;
 
   return (
     <header id="top" className="sticky top-0 z-40 border-b border-line bg-paper/90 backdrop-blur-md">
@@ -53,44 +102,31 @@ export function Header() {
         </Link>
 
         <nav aria-label="Primary" className="hidden items-center gap-8 lg:flex">
-          <div ref={menuRef} className="relative" onMouseEnter={() => setServicesPath(pathname)} onMouseLeave={() => setServicesPath(null)}>
-            <button
-              ref={buttonRef}
-              type="button"
-              className="nav-link"
-              aria-expanded={servicesOpen}
-              aria-controls={panelId}
-              aria-current={isActive(pathname, "/services") ? "page" : undefined}
-              onClick={() => setServicesPath(pathname)}
-            >
-              Services
-              <ChevronDown className={cn("size-4 transition-transform", servicesOpen && "rotate-180")} aria-hidden="true" />
-            </button>
-            {servicesOpen ? (
-              <div id={panelId} role="menu" aria-label="Services" className="absolute top-full left-1/2 w-[640px] -translate-x-1/2 pt-3">
-                <div className="grid grid-cols-2 gap-1 rounded-2xl border border-line-strong bg-surface p-3 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.7)]">
-                  {services.map((service) => (
-                    <Link
-                      key={service.slug}
-                      role="menuitem"
-                      href={`/services/${service.slug}`}
-                      onClick={() => setServicesPath(null)}
-                      className="group flex gap-3 rounded-xl p-3 hover:bg-white/5"
-                    >
-                      <span className="mt-1.5 size-2.5 shrink-0 rounded-full" style={{ background: service.accent, boxShadow: `0 0 12px ${service.accent}` }} aria-hidden="true" />
-                      <span>
-                        <span className="flex items-center gap-1 font-medium">
-                          {service.name}
-                          <ArrowUpRight className="card-arrow size-4 text-muted" aria-hidden="true" />
-                        </span>
-                        <span className="block text-sm text-muted">{service.menu}</span>
+          <Dropdown label="Services" current={isActive(pathname, "/services")} widthClass="w-[640px]">
+            {(close) => (
+              <div className="grid grid-cols-2 gap-1">
+                {services.map((service) => (
+                  <Link
+                    key={service.slug}
+                    role="menuitem"
+                    href={`/services/${service.slug}`}
+                    onClick={close}
+                    className="group flex gap-3 rounded-xl p-3 hover:bg-white/5"
+                  >
+                    <span className="mt-1.5 size-2.5 shrink-0 rounded-full" style={{ background: service.accent, boxShadow: `0 0 12px ${service.accent}` }} aria-hidden="true" />
+                    <span>
+                      <span className="flex items-center gap-1 font-medium">
+                        {service.name}
+                        <ArrowUpRight className="card-arrow size-4 text-muted" aria-hidden="true" />
                       </span>
-                    </Link>
-                  ))}
-                </div>
+                      <span className="block text-sm text-muted">{service.menu}</span>
+                    </span>
+                  </Link>
+                ))}
               </div>
-            ) : null}
-          </div>
+            )}
+          </Dropdown>
+
           {navigation.primary
             .filter((link) => link.href !== "/services")
             .map((link) => (
@@ -98,9 +134,22 @@ export function Header() {
                 {link.label}
               </Link>
             ))}
-          <Link href="/about" className="nav-link" aria-current={isActive(pathname, "/about") || isActive(pathname, "/how-we-work") || isActive(pathname, "/trust") ? "page" : undefined}>
-            Company
-          </Link>
+
+          <Dropdown label="Company" current={companyLinks.some((link) => isActive(pathname, link.href))} widthClass="w-[340px]">
+            {(close) => (
+              <div className="grid gap-1">
+                {companyLinks.map((link) => (
+                  <Link key={link.href} role="menuitem" href={link.href} onClick={close} className="group flex items-start justify-between gap-3 rounded-xl p-3 hover:bg-white/5">
+                    <span>
+                      <span className="block font-medium">{link.label}</span>
+                      <span className="block text-sm text-muted">{link.text}</span>
+                    </span>
+                    <ArrowUpRight className="card-arrow mt-1 size-4 shrink-0 text-muted" aria-hidden="true" />
+                  </Link>
+                ))}
+              </div>
+            )}
+          </Dropdown>
         </nav>
 
         <div className="flex items-center gap-3">
@@ -145,7 +194,7 @@ export function Header() {
                       ))}
                     </ul>
                   </details>
-                  {[...navigation.primary.filter((link) => link.href !== "/services"), ...navigation.company].map((link) => (
+                  {[...navigation.primary.filter((link) => link.href !== "/services"), ...companyLinks].map((link) => (
                     <Link key={link.href} href={link.href} className="flex min-h-14 items-center justify-between border-t border-line font-display text-2xl">
                       {link.label}
                     </Link>

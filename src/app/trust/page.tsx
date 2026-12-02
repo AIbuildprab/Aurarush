@@ -49,7 +49,7 @@ export default function TrustPage() {
         <div className="container-wide">
           <p className="measure text-muted">
             Tools, providers and where data is stored are named in each written scope. Enquiry details are used only to reply: see the{" "}
-            <Link className="link text-ink" href="/privacy">Privacy Policy</Link>, a draft until reviewed.
+            <Link className="link text-ink" href="/privacy">Privacy Policy</Link>.
           </p>
         </div>
       </section>

@@ -37,8 +37,8 @@ Output goes to `public/work/<slug>/`. Open each image after capturing: a blank h
 Copy `.env.example` to `.env.local`.
 
 - `NEXT_PUBLIC_SITE_URL`: the public URL, used for canonical links and the sitemap.
-- `FORM_ENDPOINT`: where enquiries are posted as JSON (for example an n8n webhook). Without it the form returns a clear error and shows the email address instead.
-- `BOOKING_URL` is set in `src/data/site.ts`. While empty, "Book a call" goes to the enquiry form.
+- `FORM_ENDPOINT`: where enquiries are posted as JSON (for example an n8n webhook). Without it the form still works: it offers the visitor an email with their answers filled in, and says plainly that nothing was sent online.
+- `NEXT_PUBLIC_BOOKING_URL`: your booking calendar link (Cal.com or Calendly). While empty, "Book a call" goes to the enquiry form.
 
 ## Before launch
 

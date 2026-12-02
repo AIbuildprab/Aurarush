@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
+import { BookCall } from "@/components/layout/book-call";
 import { CtaBand } from "@/components/layout/cta-band";
 import { PageHero } from "@/components/layout/page-hero";
 import { JsonLd, breadcrumbLd } from "@/components/seo/json-ld";
@@ -40,7 +41,12 @@ async function ServiceContent({ params }: { params: Promise<{ slug: string }> })
       />
       <div className="relative overflow-hidden">
         <div aria-hidden="true" className="pointer-events-none absolute -top-40 -right-40 size-[620px] rounded-full opacity-40 blur-[120px]" style={{ background: service.accent }} />
-        <PageHero title={service.name} intro={service.summary} crumbs={[{ href: "/services", label: "Services" }, { label: service.name }]} />
+        <PageHero title={service.name} intro={service.summary} crumbs={[{ href: "/services", label: "Services" }, { label: service.name }]}>
+          <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+            <BookCall />
+            <Link href="/work" className="btn btn-secondary">See our work</Link>
+          </div>
+        </PageHero>
       </div>
 
       <section className="section" aria-labelledby="outputs-title">
