@@ -21,6 +21,9 @@ export const site = {
 /** Link to a booking calendar (Cal.com, Calendly). Set NEXT_PUBLIC_BOOKING_URL; while empty, "Book a call" goes to the enquiry form. */
 export const BOOKING_URL = process.env.NEXT_PUBLIC_BOOKING_URL ?? "";
 
+/** Where "Customer login" goes: the customer portal's address. Set NEXT_PUBLIC_LOGIN_URL; while empty, "Customer login" stays locked and cannot be clicked. */
+export const LOGIN_URL = process.env.NEXT_PUBLIC_LOGIN_URL ?? "";
+
 export const navigation = {
   primary: [
     { href: "/services", label: "Services" },

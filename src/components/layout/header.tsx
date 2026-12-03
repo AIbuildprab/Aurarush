@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { ArrowUpRight, ChevronDown, X } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { BookCall } from "@/components/layout/book-call";
+import { CustomerLogin } from "@/components/layout/customer-login";
 import { Logo } from "@/components/ui/logo";
 import { services } from "@/data/services";
 import { navigation, site } from "@/data/site";
@@ -154,6 +155,7 @@ export function Header() {
 
         <div className="flex items-center gap-3">
           <BookCall className="hidden !min-h-11 lg:inline-flex" />
+          <CustomerLogin className="hidden !min-h-11 lg:inline-flex" />
           <Dialog.Root open={mobileOpen} onOpenChange={(open) => setMobilePath(open ? pathname : null)}>
             <Dialog.Trigger asChild>
               <button type="button" className="inline-flex size-11 items-center justify-center lg:hidden" aria-label="Open menu">
@@ -202,6 +204,7 @@ export function Header() {
                 </nav>
                 <div className="mt-auto border-t border-line pt-6">
                   <BookCall className="w-full" />
+                  <CustomerLogin className="mt-3 w-full" />
                   <p className="mt-4 text-sm text-muted">
                     <a className="link text-ink" href={`mailto:${site.email}`}>{site.email}</a> · {site.location}
                   </p>
