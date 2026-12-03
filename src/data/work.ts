@@ -19,9 +19,16 @@ export type CaseStudy = {
   deliverables: string[];
   /** Facts the client states publicly. Always labelled with source and date. */
   context?: { label: string; value: string }[];
+  /** Home page card copy. Case-study pages keep `headline` and `summary`. */
+  card: { label: string; headline: string; line: string; fact?: string };
   frames: { desktop: string; mobile: string; alt: string };
   /** A recorded scroll through the live site at phone size, played in the home page phone. The poster is its first frame. */
   phoneClip?: { src: string; poster: string };
+  /** Screens of the client system, all with fictional demo data. */
+  dashboards?: {
+    trainer: { src: string; alt: string; caption: string }[];
+    client: { src: string; alt: string; caption: string }[];
+  };
   video?: { status: "placeholder" | "ready"; poster?: string; mp4?: string; captions?: string; transcript?: string };
 };
 
@@ -45,9 +52,29 @@ export const caseStudies: CaseStudy[] = [
     result: "One enquiry path and a defined client area. Dashboard walkthrough in production.",
     deliverables: ["Website", "Application funnel", "Client dashboard"],
     context: [{ label: "Clients coached", value: "100+" }],
+    card: { label: "Personal training · Leicester", headline: "Apply once, then train from a dashboard", line: "A coaching site built around one application, with a private area where clients carry on.", fact: "100+ clients coached, stated by the client" },
     frames: { desktop: "/work/stpt-coaching/desktop.webp", mobile: "/work/stpt-coaching/mobile.webp", alt: "STPT Coaching website home page" },
     phoneClip: { src: "/work/stpt-coaching/phone.mp4", poster: "/work/stpt-coaching/phone-poster.webp" },
-    video: { status: "placeholder" },
+    dashboards: {
+      trainer: [
+        { src: "/work/stpt-coaching/dashboards/trainer-clients.webp", alt: "Trainer dashboard showing the client list and a snapshot of check-ins and messages", caption: "Every client, what needs attention, recent check-ins and messages" },
+        { src: "/work/stpt-coaching/dashboards/trainer-checkins.webp", alt: "Trainer dashboard showing a client's weight and sleep trends and check-in history", caption: "Weight and sleep trends from daily check-ins" },
+        { src: "/work/stpt-coaching/dashboards/trainer-nutrition.webp", alt: "Trainer dashboard showing a client's daily macro targets and meal plan templates", caption: "Macro targets and meal plan templates for each client" },
+      ],
+      client: [
+        { src: "/work/stpt-coaching/dashboards/client-home.webp", alt: "Client app home screen with the week's sessions, daily check-in and nutrition targets", caption: "Home: the week, today's check-in and macros" },
+        { src: "/work/stpt-coaching/dashboards/client-training.webp", alt: "Client app training screen", caption: "Training: today's session and plan" },
+        { src: "/work/stpt-coaching/dashboards/client-nutrition.webp", alt: "Client app nutrition screen", caption: "Nutrition: meals and targets" },
+        { src: "/work/stpt-coaching/dashboards/client-progress.webp", alt: "Client app progress screen with a weight chart", caption: "Progress: weight and body composition" },
+      ],
+    },
+    video: {
+      status: "ready",
+      mp4: "/work/stpt-coaching/dashboard-walkthrough.mp4",
+      poster: "/work/stpt-coaching/dashboard-walkthrough-poster.webp",
+      transcript:
+        "A 28 second silent walkthrough with a cursor using fictional demo data.\nFor the trainer: every client in one place, with what needs attention, recent check-ins and messages; weight and sleep trends from daily check-ins; macro targets and meal plan templates for each client.\nFor the client, on their phone: the home screen with the week, daily check-in and macros; training; nutrition; and progress with weight and body composition.",
+    },
   },
   {
     slug: "mindfull-food-fitness",
@@ -64,6 +91,7 @@ export const caseStudies: CaseStudy[] = [
     solution: "The coach's story, the four phases and what is included, leading to pricing and enquiry.",
     result: "Site live. Dashboard in progress; this study will update when it ships.",
     deliverables: ["Website", "Programme and pricing pages", "PT dashboard (in progress)"],
+    card: { label: "Personal training · Leicester and online", headline: "A 12-month programme, made easy to understand", line: "The coach's story, four phases and pricing, explained before anyone has to ask.", fact: "Dashboard in progress" },
     frames: { desktop: "/work/mindfull-food-fitness/desktop.webp", mobile: "/work/mindfull-food-fitness/mobile.webp", alt: "Mindfull Food Fitness website home page" },
     phoneClip: { src: "/work/mindfull-food-fitness/phone.mp4", poster: "/work/mindfull-food-fitness/phone-poster.webp" },
   },
@@ -83,6 +111,7 @@ export const caseStudies: CaseStudy[] = [
     result: "Visitors can tell in seconds whether they want a session or the room.",
     deliverables: ["Website", "Sessions and pricing structure", "Studio hire section"],
     context: [{ label: "Google rating", value: "5.0 from 22 reviews" }],
+    card: { label: "Photography · East Vancouver", headline: "One studio, sold two ways", line: "Sessions for clients and the room for hire, each with its own clear next step.", fact: "5.0 on Google, 22 reviews" },
     frames: { desktop: "/work/ninh-studio/desktop.webp", mobile: "/work/ninh-studio/mobile.webp", alt: "Ninh Studio website home page" },
     phoneClip: { src: "/work/ninh-studio/phone.mp4", poster: "/work/ninh-studio/phone-poster.webp" },
   },
@@ -102,6 +131,7 @@ export const caseStudies: CaseStudy[] = [
     result: "The page answers: what do you do, can I see it, what happens next.",
     deliverables: ["Website", "Project story layout", "Quote request path"],
     context: [{ label: "Google rating", value: "4.9 from 19 reviews" }],
+    card: { label: "Landscaping · Vancouver", headline: "Finished work first, a quote one tap away", line: "Before-and-after projects and plain-English services, so homeowners can trust you quickly.", fact: "4.9 on Google, 19 reviews" },
     frames: { desktop: "/work/green-lotus-landscape/desktop.webp", mobile: "/work/green-lotus-landscape/mobile.webp", alt: "Green Lotus Landscape website home page" },
     phoneClip: { src: "/work/green-lotus-landscape/phone.mp4", poster: "/work/green-lotus-landscape/phone-poster.webp" },
   },
@@ -120,6 +150,7 @@ export const caseStudies: CaseStudy[] = [
     solution: "A new look in cream, gold and deep brown. Bridal packages, a full price list, photo galleries of bridal and hair work, reviews, and booking by phone or WhatsApp.",
     result: "Customers see what suits their occasion, what it costs and how to ask, on one page.",
     deliverables: ["Website redesign", "Bridal packages and price list", "Photo galleries", "Phone and WhatsApp path"],
+    card: { label: "Home salon · Abbotsford", headline: "A full menu that leads to a message", line: "Bridal packages, a full price list and galleries, with booking by phone or WhatsApp." },
     frames: { desktop: "/work/raindrops-beauty-salon/desktop.webp", mobile: "/work/raindrops-beauty-salon/mobile.webp", alt: "Raindrops Beauty Salon website home page" },
     phoneClip: { src: "/work/raindrops-beauty-salon/phone.mp4", poster: "/work/raindrops-beauty-salon/phone-poster.webp" },
   },

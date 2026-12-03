@@ -9,11 +9,10 @@ import { CtaBand } from "@/components/layout/cta-band";
 import { DotPattern } from "@/components/magic/dot-pattern";
 import { HeroMesh } from "@/components/magic/hero-mesh";
 import { HeroSpotlight } from "@/components/magic/hero-spotlight";
-import { MagicCard } from "@/components/magic/magic-card";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeader } from "@/components/ui/section-header";
-import { BrowserFrame } from "@/components/work/browser-frame";
+import { WorkShowcase } from "@/components/home/work-showcase";
 import { howWeWork, site } from "@/data/site";
 import logoSizes from "@/data/logo-sizes.json";
 import { getPublishedWork } from "@/data/work";
@@ -59,20 +58,21 @@ export default function HomePage() {
         <HeroMesh />
         <DotPattern className="z-[1] opacity-40" />
         <HeroSpotlight />
-        <div className="container-wide relative z-10 grid w-full items-center gap-10 pt-14 pb-20 lg:grid-cols-12 lg:py-10">
+        <div className="container-wide relative z-10 grid w-full items-center gap-6 pt-8 pb-12 sm:gap-10 sm:pt-14 sm:pb-20 lg:grid-cols-12 lg:py-10">
           <div className="lg:col-span-8">
-            <p className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-[0.9375rem]">
-              <span className="size-2 rounded-full bg-[#5baa47] shadow-[0_0_10px_#5baa47]" aria-hidden="true" />
-              Leicester agency · Working across the UK and Canada
+            <p className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-[0.8125rem] sm:px-4 sm:py-2 sm:text-[0.9375rem]">
+              <span className="size-2 shrink-0 rounded-full bg-[#5baa47] shadow-[0_0_10px_#5baa47]" aria-hidden="true" />
+              <span className="sm:hidden">Leicester agency · UK and Canada</span>
+              <span className="hidden sm:inline">Leicester agency · Working across the UK and Canada</span>
             </p>
-            <h1 id="hero-title" className="h1 mt-6 lg:mt-[min(2rem,3svh)]">
+            <h1 id="hero-title" className="h1 mt-4 sm:mt-6 lg:mt-[min(2rem,3svh)]">
               Get found.
               <br />
               <span className="serif-accent text-[#f5a53c]">Get chosen.</span>
               <br />
               Get paid.
             </h1>
-            <p className="lead mt-6 max-w-[52ch] !text-[#e1dbee] lg:mt-[min(2rem,3svh)]">
+            <p className="lead mt-4 max-w-[52ch] !text-[#e1dbee] sm:mt-6 lg:mt-[min(2rem,3svh)]">
               We build your website and run your marketing, then show you what it earns. In plain English.
             </p>
             <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center lg:mt-[min(2.5rem,4svh)]">
@@ -105,25 +105,21 @@ export default function HomePage() {
       {/* Three simple steps */}
       <section className="section" aria-labelledby="simple-title">
         <div className="container-wide">
-          <SectionHeader id="simple-title" title="What we do, in three lines." />
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <SectionHeader id="simple-title" title="Three things we make happen." />
+            <a href="#services-title" className="btn btn-text self-start lg:self-auto">
+              See the services <ArrowRight className="arrow-x size-4" aria-hidden="true" />
+            </a>
+          </div>
           <Reveal>
-            <ol className="mt-12 grid gap-5 md:grid-cols-3">
-              {threeSteps.map((step, index) => (
-                <li key={step.title}>
-                  <MagicCard
-                    className="h-full"
-                    from={step.colour}
-                    glow={`color-mix(in srgb, ${step.colour} 22%, transparent)`}
-                    fill={`radial-gradient(120% 100% at 100% 100%, color-mix(in srgb, ${step.colour} 24%, transparent), transparent 62%), var(--surface)`}
-                  >
-                    <div className="flex h-full min-h-[240px] flex-col justify-between p-7">
-                      <span className="font-display text-7xl leading-none font-extrabold" style={{ color: step.colour }} aria-hidden="true">{index + 1}</span>
-                      <div>
-                        <h3 className="h3">{step.title}</h3>
-                        <p className="mt-3 text-muted">{step.text}</p>
-                      </div>
-                    </div>
-                  </MagicCard>
+            <ol className="mt-10 border-t border-line-strong">
+              {threeSteps.map((step) => (
+                <li key={step.title} className="grid gap-2 border-b border-line py-6 md:grid-cols-[minmax(0,20rem)_1fr] md:items-baseline md:gap-8 md:py-8">
+                  <h3 className="flex items-center gap-3 font-display text-3xl leading-tight font-extrabold" style={{ color: step.colour }}>
+                    <span className="size-2.5 shrink-0 rounded-full" style={{ background: step.colour }} aria-hidden="true" />
+                    {step.title}
+                  </h3>
+                  <p className="max-w-[56ch] text-lg text-muted">{step.text}</p>
                 </li>
               ))}
             </ol>
@@ -169,7 +165,7 @@ export default function HomePage() {
       </section>
 
       {/* Services */}
-      <section className="section wash-stages" aria-labelledby="services-title">
+      <section className="section" aria-labelledby="services-title">
         <div className="container-wide">
           <SectionHeader
             id="services-title"
@@ -184,28 +180,15 @@ export default function HomePage() {
       </section>
 
       {/* Work */}
-      <section className="section wash-soft relative overflow-hidden border-y border-line" aria-labelledby="work-title">
-        <DotPattern className="opacity-40" />
-        <div className="container-wide relative">
+      <section className="section border-y border-line bg-surface" aria-labelledby="work-title">
+        <div className="container-wide">
           <SectionHeader
             id="work-title"
             title="Our work"
             aside={<Link className="btn btn-text" href="/work">All work <ArrowRight className="arrow-x size-4" aria-hidden="true" /></Link>}
           />
-          <Reveal>
-            <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {work.map((study) => (
-                <li key={study.slug}>
-                  <MagicCard className="h-full" glow="rgba(185, 163, 227, 0.16)">
-                    <Link href={`/work/${study.slug}`} className="block p-4">
-                      <BrowserFrame src={study.frames.desktop} alt={study.frames.alt} url={study.liveUrl} sizes="(min-width: 1024px) 400px, 100vw" />
-                      <p className="mt-5 px-1 font-display text-2xl font-bold">{study.client}</p>
-                      <p className="mt-1 px-1 pb-1 text-muted">{study.summary}</p>
-                    </Link>
-                  </MagicCard>
-                </li>
-              ))}
-            </ul>
+          <Reveal className="sm:mt-10">
+            <WorkShowcase />
           </Reveal>
         </div>
       </section>
@@ -219,7 +202,7 @@ export default function HomePage() {
             aside={<Link className="btn btn-text" href="/how-we-work">Details <ArrowRight className="arrow-x size-4" aria-hidden="true" /></Link>}
           />
           <Reveal>
-            <ol className="relative mt-12 grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+            <ol className="relative mt-8 grid grid-cols-2 gap-x-5 gap-y-8 sm:mt-12 md:gap-10 lg:grid-cols-4">
               <div aria-hidden="true" className="absolute top-5 right-10 left-10 hidden h-px bg-line-strong lg:block" />
               {howWeWork.map((step, index) => (
                 <li key={step.title} className="relative">

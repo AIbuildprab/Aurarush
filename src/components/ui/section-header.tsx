@@ -17,7 +17,7 @@ export function SectionHeader({
         <Tag id={id} className="h2">{title}</Tag>
         {intro ? <p className="lead mt-5">{intro}</p> : null}
       </div>
-      {aside}
+      {aside ? <div className="self-start lg:self-auto">{aside}</div> : null}
     </div>
   );
 }

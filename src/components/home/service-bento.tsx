@@ -1,52 +1,28 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { MagicCard } from "@/components/magic/magic-card";
-import { ShineBorder } from "@/components/magic/shine-border";
-import { services, type ServiceSlug } from "@/data/services";
-import { cn } from "@/lib/utils";
+import { services } from "@/data/services";
 
-/** Column spans on the six-column desktop grid. Three rows of six. */
-const spans: Record<ServiceSlug, string> = {
-  "websites-and-funnels": "lg:col-span-3",
-  "content-and-seo": "lg:col-span-3",
-  "paid-media": "lg:col-span-2",
-  "outbound-outreach": "lg:col-span-2",
-  "client-systems-and-dashboards": "lg:col-span-2",
-  "growth-audit-and-roadmap": "lg:col-span-3",
-  "managed-support": "lg:col-span-3",
-};
-
-/** Services as a bento grid. Each card glows in its own logo colour and lights up under the pointer. */
+/** Services as a ruled index list: number, name, one line, arrow. Colour is one small dot per row. */
 export function ServiceBento() {
   return (
-    <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-6">
+    <ul className="border-t border-line-strong">
       {services.map((service, index) => (
-        <li key={service.slug} className={cn("relative", spans[service.slug], service.startHere && "md:col-span-2")}>
-          <MagicCard
-            className="h-full"
-            from={service.accent}
-            to="var(--accent)"
-            glow={`color-mix(in srgb, ${service.accent} 22%, transparent)`}
-            fill={`radial-gradient(120% 100% at 100% 100%, color-mix(in srgb, ${service.accent} 26%, transparent), transparent 62%), var(--surface)`}
+        <li key={service.slug} className="border-b border-line">
+          <Link
+            href={`/services/${service.slug}`}
+            className="group/row grid grid-cols-[1fr_auto] items-baseline gap-x-4 gap-y-1 px-1 py-5 transition-colors hover:bg-white/[0.03] focus-visible:bg-white/[0.03] md:grid-cols-[3.5rem_minmax(0,22rem)_1fr_auto] md:items-center md:gap-x-8 md:px-3 md:py-6"
           >
-            <Link href={`/services/${service.slug}`} className="group/card flex h-full min-h-[210px] flex-col justify-between gap-8 p-6 lg:min-h-[230px]">
-              <div>
-                <p className="flex items-center gap-3 text-sm font-semibold text-muted">
-                  <span className="grid size-8 place-items-center rounded-full text-[0.8125rem] font-bold text-[#0b0910]" style={{ background: service.accent }} aria-hidden="true">
-                    {index + 1}
-                  </span>
-                  {service.startHere ? <span className="rounded-full bg-white px-2.5 py-0.5 text-xs font-semibold text-[#0b0910]">Start here</span> : null}
-                </p>
-                <h3 className="mt-5 font-display text-[1.875rem] leading-tight">{service.name}</h3>
-                <p className="mt-2 max-w-[36ch] text-muted">{service.menu}</p>
-              </div>
-              <span className="flex items-center gap-2 text-[0.9375rem] font-medium">
-                Find out more
-                <ArrowUpRight className="size-4 transition-transform duration-200 group-hover/card:translate-x-0.5 group-hover/card:-translate-y-0.5" aria-hidden="true" />
-              </span>
-            </Link>
-          </MagicCard>
-          {service.startHere ? <ShineBorder className="rounded-xl" colors={["#f5c518", "#de2f4b", "#3a82c0"]} /> : null}
+            <span className="flex items-center gap-2 text-sm font-medium text-muted tabular-nums">
+              <span className="size-2 rounded-full" style={{ background: service.accent }} aria-hidden="true" />
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <ArrowUpRight className="col-start-2 row-span-3 row-start-1 size-5 self-center text-muted transition-all duration-200 group-hover/row:translate-x-0.5 group-hover/row:-translate-y-0.5 group-hover/row:text-ink md:col-start-4 md:row-span-1 md:row-start-1" aria-hidden="true" />
+            <h3 className="flex flex-wrap items-center gap-x-3 gap-y-1 font-display text-2xl leading-tight transition-colors group-hover/row:text-[var(--service-accent)] md:text-3xl" style={{ ["--service-accent" as string]: service.accent }}>
+              {service.name}
+              {service.startHere ? <span className="rounded-full bg-white px-2.5 py-0.5 font-sans text-xs font-semibold text-[#0b0910]">Start here</span> : null}
+            </h3>
+            <p className="max-w-[48ch] text-muted md:col-start-3 md:row-start-1">{service.menu}</p>
+          </Link>
         </li>
       ))}
     </ul>

@@ -19,45 +19,51 @@ export function Footer() {
   const details = legalLine();
 
   return (
-    <footer className="theme-ink bg-paper text-ink">
-      <div className="container-wide grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-12">
-        <div className="lg:col-span-4">
+    <footer className="theme-ink relative bg-paper text-ink">
+      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,#3a82c0,#a23b8c,#f08a2a,transparent)] opacity-60" />
+      <div className="container-wide grid grid-cols-2 gap-x-6 gap-y-10 py-14 lg:grid-cols-12 lg:gap-x-10 lg:py-16">
+        <div className="col-span-2 lg:col-span-4">
           <Logo />
-          <p className="mt-6 max-w-[40ch] text-muted">
+          <p className="mt-5 max-w-[34ch] text-muted">
             Websites and marketing for local businesses.
           </p>
-          <p className="mt-6">
-            <a className="link" href={`mailto:${site.email}`}>{site.email}</a>
-          </p>
-          <p className="text-muted">Based in {site.location}.</p>
-          <p className="text-muted">{site.reach}</p>
+          <dl className="mt-6 grid gap-4 text-[0.9375rem]">
+            <div>
+              <dt className="label">Email</dt>
+              <dd className="mt-1"><a className="link" href={`mailto:${site.email}`}>{site.email}</a></dd>
+            </div>
+            <div>
+              <dt className="label">Based in</dt>
+              <dd className="mt-1 text-muted">{site.location}. {site.reach}</dd>
+            </div>
+          </dl>
         </div>
-        <div className="lg:col-span-4">
+        <div className="col-span-2 lg:col-span-4">
           <h2 className="label">Services</h2>
-          <ul className="mt-4 grid gap-1">
+          <ul className="mt-3 grid gap-x-6 sm:grid-flow-col sm:grid-cols-2 sm:grid-rows-4">
             {services.map((service) => (
               <li key={service.slug}>
-                <Link className="inline-flex min-h-11 items-center hover:underline" href={`/services/${service.slug}`}>{service.name}</Link>
+                <Link className="inline-flex min-h-11 items-center text-muted transition-colors hover:text-ink lg:min-h-9" href={`/services/${service.slug}`}>{service.name}</Link>
               </li>
             ))}
           </ul>
         </div>
         <div className="lg:col-span-2">
           <h2 className="label">Explore</h2>
-          <ul className="mt-4 grid gap-1">
+          <ul className="mt-3 grid">
             {navigation.primary.map((link) => (
               <li key={link.href}>
-                <Link className="inline-flex min-h-11 items-center hover:underline" href={link.href}>{link.label}</Link>
+                <Link className="inline-flex min-h-11 items-center text-muted transition-colors hover:text-ink lg:min-h-9" href={link.href}>{link.label}</Link>
               </li>
             ))}
           </ul>
         </div>
         <div className="lg:col-span-2">
           <h2 className="label">Company</h2>
-          <ul className="mt-4 grid gap-1">
+          <ul className="mt-3 grid">
             {navigation.company.map((link) => (
               <li key={link.href}>
-                <Link className="inline-flex min-h-11 items-center hover:underline" href={link.href}>{link.label}</Link>
+                <Link className="inline-flex min-h-11 items-center text-muted transition-colors hover:text-ink lg:min-h-9" href={link.href}>{link.label}</Link>
               </li>
             ))}
           </ul>
@@ -70,11 +76,11 @@ export function Footer() {
             <ul className="flex flex-wrap gap-x-6 gap-y-1">
               {navigation.legal.map((link) => (
                 <li key={link.href}>
-                  <Link className="inline-flex min-h-11 items-center hover:underline" href={link.href}>{link.label}</Link>
+                  <Link className="inline-flex min-h-11 items-center transition-colors hover:text-ink" href={link.href}>{link.label}</Link>
                 </li>
               ))}
               <li>
-                <a className="inline-flex min-h-11 items-center hover:underline" href="#top">Back to top</a>
+                <a className="inline-flex min-h-11 items-center transition-colors hover:text-ink" href="#top">Back to top ↑</a>
               </li>
             </ul>
           </div>
