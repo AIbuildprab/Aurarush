@@ -1,0 +1,5 @@
+# Copy to .dev.vars for `wrangler dev`. Never commit .dev.vars.
+# DRY_RUN logs the email instead of sending it, so local tests send nothing.
+DRY_RUN=true
+# RESEND_API_KEY=
+# TURNSTILE_SECRET=

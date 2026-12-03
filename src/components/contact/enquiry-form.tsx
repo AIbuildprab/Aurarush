@@ -5,10 +5,15 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Loader2 } from "lucide-react";
+import { CircleCheck, Loader2, TriangleAlert } from "lucide-react";
 import { BookCall } from "@/components/layout/book-call";
 import { interests, site, timelines } from "@/data/site";
 import { enquirySchema, enquirySteps, type EnquiryInput } from "@/lib/enquiry";
+import { Turnstile } from "@/components/contact/turnstile";
+
+/** The Cloudflare Worker that emails enquiries. Without it the form uses the site's own /api/enquiry route. */
+const ENQUIRY_URL = process.env.NEXT_PUBLIC_ENQUIRY_URL || "/api/enquiry";
+const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
 
 export function EnquiryForm() {
   const params = useSearchParams();
@@ -19,6 +24,10 @@ export function EnquiryForm() {
   // "unconfigured": the site has no form destination yet, so we hand the visitor an email instead.
   const [status, setStatus] = useState<"idle" | "success" | "error" | "unconfigured">("idle");
   const [copied, setCopied] = useState(false);
+  const [rateLimited, setRateLimited] = useState(false);
+  const [captchaMissing, setCaptchaMissing] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileReset, setTurnstileReset] = useState(0);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const openedAt = useRef(0);
   // Focus only moves after something the visitor did, never on first load.
@@ -72,22 +81,33 @@ export function EnquiryForm() {
 
   const submit = async (values: EnquiryInput) => {
     setStatus("idle");
+    setRateLimited(false);
+    setCaptchaMissing(false);
+    if (TURNSTILE_SITE_KEY && !turnstileToken) {
+      setCaptchaMissing(true);
+      return;
+    }
     moveFocus.current = true;
     try {
-      const response = await fetch("/api/enquiry", {
+      const response = await fetch(ENQUIRY_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, openedAt: openedAt.current }),
+        body: JSON.stringify({ ...values, openedAt: openedAt.current, turnstileToken }),
+        signal: AbortSignal.timeout(15_000),
       });
       if (response.ok) {
         setStatus("success");
         return;
       }
       const body = (await response.json().catch(() => null)) as { error?: string } | null;
+      setRateLimited(response.status === 429);
       setStatus(body?.error === "unconfigured" ? "unconfigured" : "error");
     } catch {
       setStatus("error");
     }
+    // A Turnstile token works once, so ask for a new one before the visitor tries again.
+    setTurnstileToken("");
+    setTurnstileReset((n) => n + 1);
   };
 
   /** The visitor's answers as plain text, for the email fallback. */
@@ -109,6 +129,11 @@ export function EnquiryForm() {
       .join("\n");
   };
 
+  const fallbackHref = () => {
+    const values = getValues();
+    return `mailto:${site.email}?subject=${encodeURIComponent(`Enquiry from ${values.company || values.fullName}`)}&body=${encodeURIComponent(emailBody())}`;
+  };
+
   const copyDetails = async () => {
     try {
       await navigator.clipboard.writeText(`To: ${site.email}\n\n${emailBody()}`);
@@ -124,8 +149,9 @@ export function EnquiryForm() {
 
   if (status === "success") {
     return (
-      <div className="rounded-[10px] border border-line bg-surface p-8" role="status">
-        <h2 ref={headingRef} tabIndex={-1} className="h3 outline-none">Thank you. We’ve received your enquiry.</h2>
+      <div className="rounded-[10px] border border-line bg-surface p-6 sm:p-8" role="status">
+        <StateIcon tone="conversion"><CircleCheck className="size-6" aria-hidden="true" /></StateIcon>
+        <h2 ref={headingRef} tabIndex={-1} className="h3 mt-4 outline-none">Thank you. We’ve received your enquiry.</h2>
         <p className="mt-3 text-muted">We will reply to the email address you gave us, usually within one working day.</p>
         <BookCall className="mt-6" variant="secondary">Book a call instead</BookCall>
       </div>
@@ -133,8 +159,7 @@ export function EnquiryForm() {
   }
 
   if (status === "unconfigured") {
-    const values = getValues();
-    const href = `mailto:${site.email}?subject=${encodeURIComponent(`Enquiry from ${values.company || values.fullName}`)}&body=${encodeURIComponent(emailBody())}`;
+    const href = fallbackHref();
     return (
       <div id="enquiry" className="scroll-mt-28 rounded-[10px] border border-line-strong bg-surface p-6 sm:p-8" role="status">
         <h2 ref={headingRef} tabIndex={-1} className="h3 outline-none">Nearly done: send it by email</h2>
@@ -228,10 +253,39 @@ export function EnquiryForm() {
             <span>I agree to AuraRush contacting me about my enquiry. See our <Link className="link" href="/privacy">Privacy Policy</Link>.</span>
           </label>
           {errors.consent ? <p className="field-error">{errors.consent.message}</p> : null}
-          {status === "error" ? (
-            <p className="field-error" role="alert">
-              We couldn’t send your enquiry just now. Please email <a className="link" href={`mailto:${site.email}`}>{site.email}</a> and we’ll pick it up from there.
-            </p>
+          {TURNSTILE_SITE_KEY ? (
+            <Turnstile siteKey={TURNSTILE_SITE_KEY} onToken={(token) => { setTurnstileToken(token); if (token) setCaptchaMissing(false); }} resetSignal={turnstileReset} />
+          ) : null}
+          {captchaMissing ? (
+            <p className="field-error" role="alert">Please complete the security check above, then send again.</p>
+          ) : null}
+          {isSubmitting ? (
+            <div className="rounded-[10px] border border-line-strong bg-surface p-5" role="status">
+              <div className="flex items-center gap-4">
+                <StateIcon tone="conversion"><Loader2 className="size-6 animate-spin" aria-hidden="true" /></StateIcon>
+                <div>
+                  <p className="font-semibold">Sending your enquiry…</p>
+                  <p className="text-sm text-muted">This takes a moment. Please keep this page open.</p>
+                </div>
+              </div>
+              <div className="mt-4 h-1 overflow-hidden rounded-full bg-line" aria-hidden="true">
+                <div className="h-full w-1/3 animate-pulse rounded-full bg-conversion" />
+              </div>
+            </div>
+          ) : null}
+          {status === "error" && !isSubmitting ? (
+            <div className="rounded-[10px] border border-monetisation bg-surface p-5" role="alert">
+              <div className="flex items-start gap-4">
+                <StateIcon tone="monetisation"><TriangleAlert className="size-6" aria-hidden="true" /></StateIcon>
+                <div>
+                  <p className="font-semibold">That didn’t send</p>
+                  <p className="mt-1 text-[0.9375rem] text-muted">
+                    {rateLimited ? "You’ve sent a few enquiries in a short time. Wait a minute, then try again. " : "Your answers are still in the form. Try again, or email us with them filled in. "}
+                    <a className="link" href={fallbackHref()}>Open the email</a> to {site.email}.
+                  </p>
+                </div>
+              </div>
+            </div>
           ) : null}
         </div>
       </div>
@@ -245,11 +299,23 @@ export function EnquiryForm() {
         ) : (
           <button className="btn btn-primary" type="submit" disabled={isSubmitting}>
             {isSubmitting ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : null}
-            {isSubmitting ? "Sending" : "Send enquiry"}
+            {isSubmitting ? "Sending" : status === "error" ? "Try again" : "Send enquiry"}
           </button>
         )}
       </div>
     </form>
+  );
+}
+
+/** Round icon badge for the sending, success and error states, tinted with the site's stage colours. */
+function StateIcon({ tone, children }: { tone: "conversion" | "monetisation"; children: React.ReactNode }) {
+  return (
+    <span
+      className="inline-flex size-11 shrink-0 items-center justify-center rounded-full"
+      style={{ background: `var(--${tone}-wash)`, color: `var(--${tone})` }}
+    >
+      {children}
+    </span>
   );
 }
 
