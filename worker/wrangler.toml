@@ -8,15 +8,15 @@ workers_dev = true
 [vars]
 # Comma-separated list of sites allowed to post to this Worker (exact origins, no trailing slash).
 ALLOWED_ORIGINS = "https://aurarush.org,https://www.aurarush.org"
-# Where enquiries are delivered. With Cloudflare Email Routing this must be a verified destination address.
+# Where enquiries are delivered. This can be a mailbox hosted anywhere (for example Hostinger).
 TO_ADDRESS = "admin@aurarush.org"
-# Sender shown on the email. Must be an address on a domain you send from (Email Routing or Resend).
+# Sender shown on the email. Must be an address on a domain you send from (a domain onboarded to Cloudflare Email Sending, or Resend).
 FROM_ADDRESS = "enquiries@aurarush.org"
 # Logo shown in the email header. It must be a public PNG, so it works once the site is live.
 LOGO_URL = "https://aurarush.org/brand/header-lockup.png"
 
-# Option A: Cloudflare Email Routing. Delivery goes through this binding.
-# The domain must use Cloudflare Email Routing and TO_ADDRESS must be a verified destination.
+# Option A: Cloudflare Email Sending. Delivery goes through this binding.
+# The sending domain must be onboarded under Email Service > Email Sending. It adds records on a cf-bounce subdomain only, so existing mail (MX) is untouched.
 [[send_email]]
 name = "EMAIL"
 # Optional: lock the binding to one destination.

@@ -7,7 +7,7 @@ Receives the website enquiry form, checks it, and emails it to the team. The for
 ```mermaid
 flowchart LR
   A[Visitor fills in the form on aurarush.org] -->|POST, CORS locked| C[Cloudflare Worker: origin, honeypot, rate limit, Turnstile, validation]
-  C -->|passes| D[Email Routing or Resend]
+  C -->|passes| D[Cloudflare Email Sending]
   D --> E[(Inbox: TO_ADDRESS)]
   C -->|rejected or send fails| F[Form shows error and a pre-filled mailto link]
 ```
@@ -17,7 +17,7 @@ flowchart LR
 - **Locked to the site.** Only origins in `ALLOWED_ORIGINS` get CORS headers; other origins, and requests with no `Origin`, get 403.
 - **Validates and cleans input.** Required fields, length caps, control characters and line breaks stripped (no email header injection). Invalid input returns 422.
 - **Blocks spam.** A hidden honeypot field and a minimum fill time (both answered with a fake success so bots learn nothing), a per-IP rate limit (5 per minute), and optional Cloudflare Turnstile.
-- **Sends the email** with Cloudflare Email Routing (`send_email` binding) or Resend. `Reply-To` is the visitor, so replying answers them.
+- **Sends the email** with Cloudflare Email Sending (`send_email` binding) or Resend. `Reply-To` is the visitor, so replying answers them.
 
 Responses are JSON: `{"ok":true}` or `{"ok":false,"error":"..."}` with codes `forbidden`, `bad_request`, `invalid`, `rate_limited`, `captcha`, `unconfigured`, `send_failed`. If sending fails, the form keeps the visitor's answers and offers a pre-filled `mailto:` link.
 
@@ -35,12 +35,12 @@ Secrets are set with `npx wrangler secret put NAME` and never go in the repo:
 
 | Secret | When |
 | --- | --- |
-| `RESEND_API_KEY` | Only if you choose Resend. When present it is used instead of Email Routing |
+| `RESEND_API_KEY` | Only if you choose Resend. When present it is used instead of Email Sending |
 | `TURNSTILE_SECRET` | Only if you turn on Turnstile |
 
 ## Choose how email is sent
 
-**A. Cloudflare Email Routing (no third party).** The domain's DNS must be on Cloudflare with Email Routing enabled, and `TO_ADDRESS` must be a verified destination address (Email Routing, Destination addresses). `FROM_ADDRESS` must be on that same domain. Keep the `[[send_email]]` block in `wrangler.toml`.
+**A. Cloudflare Email Sending (no third party).** The domain's DNS must be on Cloudflare and onboarded under Email Service, Email Sending. This adds records on a `cf-bounce` subdomain only, so existing incoming mail (for example Hostinger) is not affected. `TO_ADDRESS` can be a mailbox hosted anywhere. `FROM_ADDRESS` must be on the onboarded domain. Keep the `[[send_email]]` block in `wrangler.toml`.
 
 **B. Resend.** Verify the sending domain in Resend, create an API key, and run `npx wrangler secret put RESEND_API_KEY`. You can delete the `[[send_email]]` block.
 
