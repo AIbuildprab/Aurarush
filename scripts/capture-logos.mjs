@@ -1,6 +1,6 @@
 // Captures each client's header logo from its live site, for the home page ticker.
 // Usage: node scripts/capture-logos.mjs [slug ...]
-import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { chromium } from "playwright-core";
 import sharp from "sharp";
@@ -38,7 +38,9 @@ function removeBackground(data, width, height) {
 
 const wanted = process.argv.slice(2);
 const targets = Object.entries(sites).filter(([slug]) => wanted.length === 0 || wanted.includes(slug));
-const sizes = {};
+const SIZES_FILE = join("src", "data", "logo-sizes.json");
+// Keep the sizes of logos that are not recaptured this run.
+const sizes = existsSync(SIZES_FILE) ? JSON.parse(readFileSync(SIZES_FILE, "utf8")) : {};
 
 const browser = await chromium.launch({ channel: "msedge", headless: true });
 try {
@@ -71,4 +73,4 @@ try {
 } finally {
   await browser.close();
 }
-writeFileSync(join("src", "data", "logo-sizes.json"), `${JSON.stringify(sizes, null, 2)}\n`);
+writeFileSync(SIZES_FILE, `${JSON.stringify(sizes, null, 2)}\n`);

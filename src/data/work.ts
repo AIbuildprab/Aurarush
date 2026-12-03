@@ -20,6 +20,8 @@ export type CaseStudy = {
   /** Facts the client states publicly. Always labelled with source and date. */
   context?: { label: string; value: string }[];
   frames: { desktop: string; mobile: string; alt: string };
+  /** A recorded scroll through the live site at phone size, played in the home page phone. The poster is its first frame. */
+  phoneClip?: { src: string; poster: string };
   video?: { status: "placeholder" | "ready"; poster?: string; mp4?: string; captions?: string; transcript?: string };
 };
 
@@ -44,6 +46,7 @@ export const caseStudies: CaseStudy[] = [
     deliverables: ["Website", "Application funnel", "Client dashboard"],
     context: [{ label: "Clients coached", value: "100+" }],
     frames: { desktop: "/work/stpt-coaching/desktop.webp", mobile: "/work/stpt-coaching/mobile.webp", alt: "STPT Coaching website home page" },
+    phoneClip: { src: "/work/stpt-coaching/phone.mp4", poster: "/work/stpt-coaching/phone-poster.webp" },
     video: { status: "placeholder" },
   },
   {
@@ -62,6 +65,7 @@ export const caseStudies: CaseStudy[] = [
     result: "Site live. Dashboard in progress; this study will update when it ships.",
     deliverables: ["Website", "Programme and pricing pages", "PT dashboard (in progress)"],
     frames: { desktop: "/work/mindfull-food-fitness/desktop.webp", mobile: "/work/mindfull-food-fitness/mobile.webp", alt: "Mindfull Food Fitness website home page" },
+    phoneClip: { src: "/work/mindfull-food-fitness/phone.mp4", poster: "/work/mindfull-food-fitness/phone-poster.webp" },
   },
   {
     slug: "ninh-studio",
@@ -80,6 +84,7 @@ export const caseStudies: CaseStudy[] = [
     deliverables: ["Website", "Sessions and pricing structure", "Studio hire section"],
     context: [{ label: "Google rating", value: "5.0 from 22 reviews" }],
     frames: { desktop: "/work/ninh-studio/desktop.webp", mobile: "/work/ninh-studio/mobile.webp", alt: "Ninh Studio website home page" },
+    phoneClip: { src: "/work/ninh-studio/phone.mp4", poster: "/work/ninh-studio/phone-poster.webp" },
   },
   {
     slug: "green-lotus-landscape",
@@ -98,6 +103,7 @@ export const caseStudies: CaseStudy[] = [
     deliverables: ["Website", "Project story layout", "Quote request path"],
     context: [{ label: "Google rating", value: "4.9 from 19 reviews" }],
     frames: { desktop: "/work/green-lotus-landscape/desktop.webp", mobile: "/work/green-lotus-landscape/mobile.webp", alt: "Green Lotus Landscape website home page" },
+    phoneClip: { src: "/work/green-lotus-landscape/phone.mp4", poster: "/work/green-lotus-landscape/phone-poster.webp" },
   },
   {
     slug: "raindrops-beauty-salon",
@@ -110,11 +116,12 @@ export const caseStudies: CaseStudy[] = [
     serviceSlugs: ["websites-and-funnels"],
     headline: "A full menu that leads to a message",
     summary: "Home salon based in Canada.",
-    problem: "Customers must find the right package fast, often on a phone.",
-    solution: "Services grouped by occasion, what each includes, a price list, and booking by phone or WhatsApp.",
-    result: "Customers see what suits their occasion and how to ask, on one page.",
-    deliverables: ["Website", "Package structure and price list", "Phone and WhatsApp path"],
+    problem: "Customers must find the right service fast, often on a phone, and trust the work before they call.",
+    solution: "A new look in cream, gold and deep brown. Bridal packages, a full price list, photo galleries of bridal and hair work, reviews, and booking by phone or WhatsApp.",
+    result: "Customers see what suits their occasion, what it costs and how to ask, on one page.",
+    deliverables: ["Website redesign", "Bridal packages and price list", "Photo galleries", "Phone and WhatsApp path"],
     frames: { desktop: "/work/raindrops-beauty-salon/desktop.webp", mobile: "/work/raindrops-beauty-salon/mobile.webp", alt: "Raindrops Beauty Salon website home page" },
+    phoneClip: { src: "/work/raindrops-beauty-salon/phone.mp4", poster: "/work/raindrops-beauty-salon/phone-poster.webp" },
   },
 ];
 

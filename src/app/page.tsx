@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { BrandFilm } from "@/components/home/brand-film";
 import { PhoneShowcase } from "@/components/home/phone-showcase";
 import { ServiceBento } from "@/components/home/service-bento";
 import { BookCall } from "@/components/layout/book-call";
@@ -126,6 +127,16 @@ export default function HomePage() {
                 </li>
               ))}
             </ol>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Film */}
+      <section className="section overflow-x-clip pt-0" aria-labelledby="film-title">
+        <div className="container-wide">
+          <SectionHeader id="film-title" title="See it in 15 seconds." />
+          <Reveal className="mt-10">
+            <BrandFilm />
           </Reveal>
         </div>
       </section>

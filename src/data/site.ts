@@ -18,7 +18,11 @@ export const site = {
   social: [] as { label: string; href: string }[],
 } as const;
 
-export const BOOKING_URL = "";
+/** Link to a booking calendar (Cal.com, Calendly). Set NEXT_PUBLIC_BOOKING_URL; while empty, "Book a call" goes to the enquiry form. */
+export const BOOKING_URL = process.env.NEXT_PUBLIC_BOOKING_URL ?? "";
+
+/** Where "Customer login" goes: the customer portal's address. Set NEXT_PUBLIC_LOGIN_URL; while empty, "Customer login" stays locked and cannot be clicked. */
+export const LOGIN_URL = process.env.NEXT_PUBLIC_LOGIN_URL ?? "";
 
 export const navigation = {
   primary: [
@@ -80,6 +84,21 @@ export const howWeWorkFaqs = [
 
 export const team: readonly { name: string; role: string; bio: string }[] = [];
 
+/** Shown on the legal pages. Update when the wording changes. */
+export const legalUpdated = "2 December 2026";
+
+/** The company details sentence. It appears only for the details that have been filled in under `site.legal`. */
+function companyDetails() {
+  const { entity, companyNumber, address, icoNumber } = site.legal;
+  const parts = [
+    entity ? `AuraRush is a trading name of ${entity}` : "",
+    companyNumber ? `company number ${companyNumber}` : "",
+    address ? `registered office ${address}` : "",
+    icoNumber ? `ICO registration ${icoNumber}` : "",
+  ].filter(Boolean);
+  return parts.length ? ` ${parts.join(", ")}.` : "";
+}
+
 export const legalPages = {
   privacy: {
     title: "Privacy Policy",
@@ -87,7 +106,7 @@ export const legalPages = {
     sections: [
       {
         heading: "Who we are",
-        body: "AuraRush is a websites and marketing agency based in Leicester, in the East Midlands. We work with businesses across the UK and in Canada. The contact address for privacy questions is admin@aurarush.org. The legal entity, company number and registered office will be added here before launch.",
+        body: `AuraRush is a websites and marketing agency based in Leicester, in the East Midlands. We work with businesses across the UK and in Canada. For any privacy question, email ${site.email}.${companyDetails()}`,
       },
       {
         heading: "What the enquiry form collects",
@@ -95,11 +114,11 @@ export const legalPages = {
       },
       {
         heading: "Why we use it",
-        body: "We use enquiry details to reply to you, because you asked us to. We do not sell personal information. We do not use it for unrelated marketing.",
+        body: "We use enquiry details to reply to you, because you asked us to. We do not sell personal information and we do not use it for unrelated marketing. Your message is passed only to the email and form services that deliver it to us.",
       },
       {
         heading: "How long we keep it",
-        body: "We keep enquiry records only for as long as we need them to respond and to keep a proper business record. A retention period will be confirmed before launch.",
+        body: "We keep enquiry records only for as long as we need them to reply and to keep a proper business record. When we no longer need them, we delete them.",
       },
       {
         heading: "Your rights",
@@ -117,11 +136,11 @@ export const legalPages = {
       },
       {
         heading: "Third-party content",
-        body: "A booking widget, map or video hosted by another company would load only after you choose Accept all or allow embeds. Until one is added, no third-party embed is present.",
+        body: "A booking calendar, map or video hosted by another company loads only after you choose Accept all or allow embeds.",
       },
       {
         heading: "How to change your mind",
-        body: "Clear the saved site data for this website in your browser, then reload. The choice banner will appear again. This policy will be reviewed before launch.",
+        body: "Clear the saved site data for this website in your browser, then reload. The choice banner will appear again so you can choose again.",
       },
     ],
   },
@@ -139,7 +158,7 @@ export const legalPages = {
       },
       {
         heading: "Liability",
-        body: "This draft does not limit or extend liability. A solicitor should confirm the wording, including any cap, before the site launches. Governing law is intended to be the law of England and Wales.",
+        body: "Nothing in these terms limits any liability that cannot legally be limited. Each project is covered by the written agreement we make for that work. These terms are governed by the law of England and Wales.",
       },
     ],
   },
