@@ -8,6 +8,7 @@ import { JsonLd, breadcrumbLd } from "@/components/seo/json-ld";
 import { Reveal } from "@/components/ui/reveal";
 import { SiteTour } from "@/components/work/site-tour";
 import { CaseVideo } from "@/components/work/case-video";
+import { DashboardShowcase } from "@/components/work/dashboard-showcase";
 import { getService } from "@/data/services";
 import { site } from "@/data/site";
 import { contextNote, getPublishedWork, getTour, getWork } from "@/data/work";
@@ -106,7 +107,19 @@ async function WorkDetailContent({ params }: { params: Promise<{ slug: string }>
         </div>
       </section>
 
-      {study.video ? (
+      {study.dashboards ? (
+        <section className="section border-t border-line" aria-labelledby="dashboards-title">
+          <div className="container-wide">
+            <h2 id="dashboards-title" className="h2">One system, two views</h2>
+            <p className="lead mt-5 max-w-[56ch]">The trainer runs every client from one screen. Each client sees only their own plan, check-ins and progress.</p>
+            <div className="mt-10">
+              <DashboardShowcase dashboards={study.dashboards} />
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      {study.video && (!study.dashboards || study.video.status === "ready") ? (
         <section className="section border-t border-line" aria-labelledby="video-title">
           <div className="container-wide">
             <h2 id="video-title" className="h2">Dashboard walkthrough</h2>

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { BrowserFrame } from "@/components/work/browser-frame";
@@ -13,7 +14,14 @@ function Featured({ study }: { study: CaseStudy }) {
       href={`/work/${study.slug}`}
       className="group grid items-center gap-6 border-y border-line-strong py-6 md:grid-cols-[1.25fr_1fr] md:gap-10 md:py-8"
     >
-      <BrowserFrame src={study.frames.desktop} alt={study.frames.alt} url={study.liveUrl} priority sizes="(min-width: 1024px) 640px, 100vw" />
+      <div className="relative pb-6 md:pb-8">
+        <BrowserFrame src={study.frames.desktop} alt={study.frames.alt} url={study.liveUrl} priority sizes="(min-width: 1024px) 640px, 100vw" />
+        {study.dashboards ? (
+          <div className="frame absolute right-3 bottom-0 w-[28%] max-w-[150px] rounded-[18px] p-1 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.8)] md:right-5">
+            <Image src={study.dashboards.client[0].src} alt={study.dashboards.client[0].alt} width={392} height={847} sizes="150px" className="block h-auto w-full rounded-[14px]" />
+          </div>
+        ) : null}
+      </div>
       <div>
         <Label study={study} />
         <h3 className="mt-3 font-display text-2xl leading-tight md:text-[1.875rem]">{study.card.headline}</h3>

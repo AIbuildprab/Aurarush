@@ -24,6 +24,11 @@ export type CaseStudy = {
   frames: { desktop: string; mobile: string; alt: string };
   /** A recorded scroll through the live site at phone size, played in the home page phone. The poster is its first frame. */
   phoneClip?: { src: string; poster: string };
+  /** Screens of the client system, all with fictional demo data. */
+  dashboards?: {
+    trainer: { src: string; alt: string; caption: string }[];
+    client: { src: string; alt: string; caption: string }[];
+  };
   video?: { status: "placeholder" | "ready"; poster?: string; mp4?: string; captions?: string; transcript?: string };
 };
 
@@ -50,7 +55,26 @@ export const caseStudies: CaseStudy[] = [
     card: { label: "Personal training · Leicester", headline: "Apply once, then train from a dashboard", line: "A coaching site built around one application, with a private area where clients carry on.", fact: "100+ clients coached, stated by the client" },
     frames: { desktop: "/work/stpt-coaching/desktop.webp", mobile: "/work/stpt-coaching/mobile.webp", alt: "STPT Coaching website home page" },
     phoneClip: { src: "/work/stpt-coaching/phone.mp4", poster: "/work/stpt-coaching/phone-poster.webp" },
-    video: { status: "placeholder" },
+    dashboards: {
+      trainer: [
+        { src: "/work/stpt-coaching/dashboards/trainer-clients.webp", alt: "Trainer dashboard showing the client list and a snapshot of check-ins and messages", caption: "Every client, what needs attention, recent check-ins and messages" },
+        { src: "/work/stpt-coaching/dashboards/trainer-checkins.webp", alt: "Trainer dashboard showing a client's weight and sleep trends and check-in history", caption: "Weight and sleep trends from daily check-ins" },
+        { src: "/work/stpt-coaching/dashboards/trainer-nutrition.webp", alt: "Trainer dashboard showing a client's daily macro targets and meal plan templates", caption: "Macro targets and meal plan templates for each client" },
+      ],
+      client: [
+        { src: "/work/stpt-coaching/dashboards/client-home.webp", alt: "Client app home screen with the week's sessions, daily check-in and nutrition targets", caption: "Home: the week, today's check-in and macros" },
+        { src: "/work/stpt-coaching/dashboards/client-training.webp", alt: "Client app training screen", caption: "Training: today's session and plan" },
+        { src: "/work/stpt-coaching/dashboards/client-nutrition.webp", alt: "Client app nutrition screen", caption: "Nutrition: meals and targets" },
+        { src: "/work/stpt-coaching/dashboards/client-progress.webp", alt: "Client app progress screen with a weight chart", caption: "Progress: weight and body composition" },
+      ],
+    },
+    video: {
+      status: "ready",
+      mp4: "/work/stpt-coaching/dashboard-walkthrough.mp4",
+      poster: "/work/stpt-coaching/dashboard-walkthrough-poster.webp",
+      transcript:
+        "A 28 second silent walkthrough with a cursor using fictional demo data.\nFor the trainer: every client in one place, with what needs attention, recent check-ins and messages; weight and sleep trends from daily check-ins; macro targets and meal plan templates for each client.\nFor the client, on their phone: the home screen with the week, daily check-in and macros; training; nutrition; and progress with weight and body composition.",
+    },
   },
   {
     slug: "mindfull-food-fitness",
