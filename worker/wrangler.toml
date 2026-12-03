@@ -1,0 +1,32 @@
+# AuraRush enquiry Worker. Nothing here is a secret: secrets are set with `wrangler secret put`.
+name = "aurarush-enquiry"
+main = "src/index.ts"
+compatibility_date = "2026-01-01"
+# Serve on workers.dev until you attach a custom domain (see README).
+workers_dev = true
+
+[vars]
+# Comma-separated list of sites allowed to post to this Worker (exact origins, no trailing slash).
+ALLOWED_ORIGINS = "https://aurarush.org,https://www.aurarush.org"
+# Where enquiries are delivered. With Cloudflare Email Routing this must be a verified destination address.
+TO_ADDRESS = "admin@aurarush.org"
+# Sender shown on the email. Must be an address on a domain you send from (Email Routing or Resend).
+FROM_ADDRESS = "enquiries@aurarush.org"
+# Logo shown in the email header. It must be a public PNG, so it works once the site is live.
+LOGO_URL = "https://aurarush.org/brand/header-lockup.png"
+
+# Option A: Cloudflare Email Routing. Delivery goes through this binding.
+# The domain must use Cloudflare Email Routing and TO_ADDRESS must be a verified destination.
+[[send_email]]
+name = "EMAIL"
+# Optional: lock the binding to one destination.
+# destination_address = "admin@aurarush.org"
+
+# Rate limit per visitor IP: 5 enquiries per 60 seconds.
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "1001"
+simple = { limit = 5, period = 60 }
+
+# Option B (instead of A): Resend. Run `wrangler secret put RESEND_API_KEY`; the Worker then uses Resend and ignores EMAIL.
+# Optional spam check: `wrangler secret put TURNSTILE_SECRET` (and set NEXT_PUBLIC_TURNSTILE_SITE_KEY on the website).
