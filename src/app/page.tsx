@@ -9,11 +9,10 @@ import { CtaBand } from "@/components/layout/cta-band";
 import { DotPattern } from "@/components/magic/dot-pattern";
 import { HeroMesh } from "@/components/magic/hero-mesh";
 import { HeroSpotlight } from "@/components/magic/hero-spotlight";
-import { MagicCard } from "@/components/magic/magic-card";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeader } from "@/components/ui/section-header";
-import { BrowserFrame } from "@/components/work/browser-frame";
+import { WorkShowcase } from "@/components/home/work-showcase";
 import { howWeWork, site } from "@/data/site";
 import logoSizes from "@/data/logo-sizes.json";
 import { getPublishedWork } from "@/data/work";
@@ -166,7 +165,7 @@ export default function HomePage() {
       </section>
 
       {/* Services */}
-      <section className="section wash-stages" aria-labelledby="services-title">
+      <section className="section" aria-labelledby="services-title">
         <div className="container-wide">
           <SectionHeader
             id="services-title"
@@ -181,28 +180,15 @@ export default function HomePage() {
       </section>
 
       {/* Work */}
-      <section className="section wash-soft relative overflow-hidden border-y border-line" aria-labelledby="work-title">
-        <DotPattern className="opacity-40" />
-        <div className="container-wide relative">
+      <section className="section border-y border-line bg-surface" aria-labelledby="work-title">
+        <div className="container-wide">
           <SectionHeader
             id="work-title"
             title="Our work"
             aside={<Link className="btn btn-text" href="/work">All work <ArrowRight className="arrow-x size-4" aria-hidden="true" /></Link>}
           />
-          <Reveal>
-            <ul className="tour-scroll -mx-6 mt-8 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pb-4 sm:mx-0 sm:mt-10 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
-              {work.map((study) => (
-                <li key={study.slug} className="w-[82vw] max-w-sm shrink-0 snap-start sm:w-auto sm:max-w-none">
-                  <MagicCard className="h-full" glow="rgba(185, 163, 227, 0.16)">
-                    <Link href={`/work/${study.slug}`} className="block p-4">
-                      <BrowserFrame src={study.frames.desktop} alt={study.frames.alt} url={study.liveUrl} sizes="(min-width: 1024px) 400px, 100vw" />
-                      <p className="mt-5 px-1 font-display text-2xl font-bold">{study.client}</p>
-                      <p className="mt-1 px-1 pb-1 text-muted">{study.summary}</p>
-                    </Link>
-                  </MagicCard>
-                </li>
-              ))}
-            </ul>
+          <Reveal className="sm:mt-10">
+            <WorkShowcase />
           </Reveal>
         </div>
       </section>
