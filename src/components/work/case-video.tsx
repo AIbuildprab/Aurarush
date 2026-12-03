@@ -12,6 +12,7 @@ export function CaseVideo({ video, title }: { video: NonNullable<CaseStudy["vide
         <video
           className="aspect-video w-full rounded-[10px] border border-line bg-ink"
           controls
+          playsInline
           preload="none"
           poster={video.poster}
           aria-label={`${title} walkthrough`}

@@ -29,18 +29,19 @@ export function ServiceBento() {
             glow={`color-mix(in srgb, ${service.accent} 22%, transparent)`}
             fill={`radial-gradient(120% 100% at 100% 100%, color-mix(in srgb, ${service.accent} 26%, transparent), transparent 62%), var(--surface)`}
           >
-            <Link href={`/services/${service.slug}`} className="group/card flex h-full min-h-[210px] flex-col justify-between gap-8 p-6 lg:min-h-[230px]">
+            <Link href={`/services/${service.slug}`} className="group/card flex h-full flex-col justify-between gap-3 p-5 md:min-h-[210px] md:gap-8 md:p-6 lg:min-h-[230px]">
               <div>
                 <p className="flex items-center gap-3 text-sm font-semibold text-muted">
                   <span className="grid size-8 place-items-center rounded-full text-[0.8125rem] font-bold text-[#0b0910]" style={{ background: service.accent }} aria-hidden="true">
                     {index + 1}
                   </span>
                   {service.startHere ? <span className="rounded-full bg-white px-2.5 py-0.5 text-xs font-semibold text-[#0b0910]">Start here</span> : null}
+                  <ArrowUpRight className="ml-auto size-5 text-ink md:hidden" aria-hidden="true" />
                 </p>
-                <h3 className="mt-5 font-display text-[1.875rem] leading-tight">{service.name}</h3>
+                <h3 className="mt-3 font-display text-2xl leading-tight md:mt-5 md:text-[1.875rem]">{service.name}</h3>
                 <p className="mt-2 max-w-[36ch] text-muted">{service.menu}</p>
               </div>
-              <span className="flex items-center gap-2 text-[0.9375rem] font-medium">
+              <span className="hidden items-center gap-2 text-[0.9375rem] font-medium md:flex">
                 Find out more
                 <ArrowUpRight className="size-4 transition-transform duration-200 group-hover/card:translate-x-0.5 group-hover/card:-translate-y-0.5" aria-hidden="true" />
               </span>

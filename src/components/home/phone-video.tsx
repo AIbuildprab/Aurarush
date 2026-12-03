@@ -31,6 +31,7 @@ export function PhoneVideo({ src, startsAt, seconds }: { src: string; startsAt: 
     if (saving || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let requested = false;
+    let seeked = false;
     let onScreen = true;
     let timer: number | undefined;
     let loader: number | undefined;
@@ -58,13 +59,18 @@ export function PhoneVideo({ src, startsAt, seconds }: { src: string; startsAt: 
         // Not this slide's turn: wait on the first frame, which is also the still.
         video.pause();
         if (video.currentTime > 0.05) video.currentTime = 0;
+        seeked = false;
         wake = cycle - turn;
       } else {
         const length = Math.min(Number.isFinite(video.duration) ? video.duration : seconds, seconds);
         if (!onScreen || document.hidden || turn >= length) {
           video.pause(); // nobody is looking, or the clip is over and holds its last frame while the slide fades
         } else {
-          if (Math.abs(video.currentTime - turn) > 0.25) video.currentTime = turn;
+          // Seeking stalls phones, so only correct a big drift, and once per turn.
+          if (Math.abs(video.currentTime - turn) > 0.6 && !seeked) {
+            seeked = true;
+            video.currentTime = turn;
+          }
           if (video.paused) video.play().catch(() => {});
         }
         wake = turnEnds - turn;
@@ -77,7 +83,8 @@ export function PhoneVideo({ src, startsAt, seconds }: { src: string; startsAt: 
       video.defaultMuted = true;
       video.muted = true;
       video.preload = "auto";
-      video.src = src;
+      // Phones get a smaller clip with a keyframe every half second.
+      video.src = matchMedia("(max-width: 639px)").matches ? src.replace(/\.mp4$/, "-m.mp4") : src;
       video.load();
     };
     const ready = () => {
@@ -89,7 +96,7 @@ export function PhoneVideo({ src, startsAt, seconds }: { src: string; startsAt: 
       delete video.dataset.ready;
     };
     const begin = () => {
-      loader = window.setTimeout(load, Math.max(0, startsAt - seconds) * 1000 + 400);
+      loader = window.setTimeout(load, Math.max(0, startsAt - seconds * 1.5) * 1000 + 400);
     };
 
     const observer = new IntersectionObserver(([entry]) => {
@@ -98,7 +105,7 @@ export function PhoneVideo({ src, startsAt, seconds }: { src: string; startsAt: 
     }, { rootMargin: "80px" });
     observer.observe(video);
 
-    video.addEventListener("loadeddata", ready);
+    video.addEventListener("canplaythrough", ready);
     video.addEventListener("playing", sync);
     video.addEventListener("error", failed);
     document.addEventListener("visibilitychange", sync);
@@ -110,7 +117,7 @@ export function PhoneVideo({ src, startsAt, seconds }: { src: string; startsAt: 
       window.clearTimeout(loader);
       window.removeEventListener("load", begin);
       document.removeEventListener("visibilitychange", sync);
-      video.removeEventListener("loadeddata", ready);
+      video.removeEventListener("canplaythrough", ready);
       video.removeEventListener("playing", sync);
       video.removeEventListener("error", failed);
       observer.disconnect();
