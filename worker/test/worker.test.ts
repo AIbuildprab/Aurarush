@@ -65,3 +65,17 @@ test("mime is multipart with text and html parts and keeps Reply-To", () => {
   assert.ok(mime.includes("Content-Type: text/html"));
   assert.match(mime, /Reply-To: Jo Bloggs <jo@example.com>/);
 });
+
+test("confirmation email goes to the visitor, replies to the team, and escapes input", async () => {
+  const { buildConfirmationMime, confirmationHtml } = await import("../src/confirm.ts");
+  const evil = '<img src=x onerror=alert(1)>';
+  const r = parseEnquiry({ ...good, fullName: evil, company: evil, message: evil }, 60_000);
+  if (r.kind !== "ok") throw new Error("setup");
+  const opts = { ...OPTS, replyTo: "admin@aurarush.org" };
+  const html = confirmationHtml(r.enquiry, opts);
+  assert.ok(!html.includes("<img src=x"));
+  const mime = buildConfirmationMime(r.enquiry, opts);
+  assert.ok(mime.includes("To: jo@example.com"));
+  assert.ok(mime.includes("Reply-To: AuraRush <admin@aurarush.org>"));
+  assert.ok(mime.includes("Content-Type: text/html"));
+});

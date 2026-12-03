@@ -1,5 +1,6 @@
 import { EmailMessage } from "cloudflare:email";
 import { buildMime, htmlFor, subjectFor, textFor, type MailOptions } from "./mail.ts";
+import { buildConfirmationMime, confirmationHtml, confirmationSubject, confirmationText } from "./confirm.ts";
 import { parseEnquiry, type Enquiry } from "./validate.ts";
 
 export interface Env {
@@ -97,6 +98,32 @@ async function sendWithBinding(env: Env, enquiry: Enquiry): Promise<boolean> {
   return true;
 }
 
+/** Confirmation to the visitor. Best effort: a failure here never turns a delivered enquiry into an error. */
+async function sendConfirmation(env: Env, enquiry: Enquiry): Promise<void> {
+  const opts = { ...mailOptions(env), replyTo: env.TO_ADDRESS };
+  try {
+    if (env.RESEND_API_KEY) {
+      await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          from: `AuraRush <${env.FROM_ADDRESS}>`,
+          to: [enquiry.email],
+          reply_to: env.TO_ADDRESS,
+          subject: confirmationSubject,
+          html: confirmationHtml(enquiry, opts),
+          text: confirmationText(enquiry, env.TO_ADDRESS).replace(/\r\n/g, "\n"),
+        }),
+        signal: AbortSignal.timeout(8_000),
+      });
+    } else if (env.EMAIL) {
+      await env.EMAIL.send(new EmailMessage(env.FROM_ADDRESS, enquiry.email, buildConfirmationMime(enquiry, opts)));
+    }
+  } catch (error) {
+    console.error("confirmation send failed", error instanceof Error ? error.message : "unknown");
+  }
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const origin = request.headers.get("Origin") ?? "";
@@ -138,6 +165,7 @@ export default {
 
     if (env.DRY_RUN === "true") {
       console.log(`[dry run] would send to ${env.TO_ADDRESS}\n${subjectFor(parsed.enquiry)}\n${textFor(parsed.enquiry)}`);
+      console.log(`[dry run] would confirm to ${parsed.enquiry.email}\n${confirmationText(parsed.enquiry, env.TO_ADDRESS)}`);
       return respond(200, { ok: true }, origin);
     }
 
@@ -151,6 +179,7 @@ export default {
       return respond(502, { ok: false, error: "send_failed" }, origin);
     }
 
+    await sendConfirmation(env, parsed.enquiry);
     return respond(200, { ok: true }, origin);
   },
 } satisfies ExportedHandler<Env>;

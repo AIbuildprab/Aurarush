@@ -97,7 +97,7 @@ export function htmlFor(e: Enquiry, opts: MailOptions): string {
 </table></td></tr></table></body></html>`;
 }
 
-function b64(text: string): string {
+export function b64(text: string): string {
   const bytes = new TextEncoder().encode(text);
   let binary = "";
   for (const b of bytes) binary += String.fromCharCode(b);
@@ -105,12 +105,12 @@ function b64(text: string): string {
 }
 
 /** RFC 2047 encoded word, so non-ASCII names and subjects survive. Input has no line breaks. */
-function encodeHeader(text: string): string {
+export function encodeHeader(text: string): string {
   // eslint-disable-next-line no-control-regex
   return /^[\x20-\x7e]*$/.test(text) ? text : `=?UTF-8?B?${b64(text)}?=`;
 }
 
-function wrap76(text: string): string {
+export function wrap76(text: string): string {
   return text.match(/.{1,76}/g)?.join("\r\n") ?? "";
 }
 
