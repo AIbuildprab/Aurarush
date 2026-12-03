@@ -71,7 +71,7 @@ async function checkTurnstile(secret: string, token: string, ip: string | null):
 }
 
 function mailOptions(env: Env): MailOptions {
-  return { from: env.FROM_ADDRESS, to: env.TO_ADDRESS, logoUrl: env.LOGO_URL || "https://aurarush.org/brand/header-lockup.png" };
+  return { from: env.FROM_ADDRESS, to: env.TO_ADDRESS, logoUrl: env.LOGO_URL || "https://aurarush.org/brand/email-logo.png" };
 }
 
 async function sendWithResend(env: Env, enquiry: Enquiry): Promise<boolean> {

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { parseEnquiry } from "../src/validate.ts";
 import { buildMime, htmlFor } from "../src/mail.ts";
 
-const OPTS = { from: "enquiries@aurarush.org", to: "admin@aurarush.org", logoUrl: "https://aurarush.org/brand/header-lockup.png", now: new Date("2026-12-03T21:14:00Z") };
+const OPTS = { from: "enquiries@aurarush.org", to: "admin@aurarush.org", logoUrl: "https://aurarush.org/brand/email-logo.png", now: new Date("2026-12-03T21:14:00Z") };
 
 const good = {
   fullName: "Jo Bloggs",

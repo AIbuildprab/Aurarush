@@ -13,7 +13,7 @@ TO_ADDRESS = "admin@aurarush.org"
 # Sender shown on the email. Must be an address on a domain you send from (a domain onboarded to Cloudflare Email Sending, or Resend).
 FROM_ADDRESS = "enquiries@aurarush.org"
 # Logo shown in the email header. It must be a public PNG, so it works once the site is live.
-LOGO_URL = "https://aurarush.org/brand/header-lockup.png"
+LOGO_URL = "https://aurarush.org/brand/email-logo.png"
 
 # Option A: Cloudflare Email Sending. Delivery goes through this binding.
 # The sending domain must be onboarded under Email Service > Email Sending. It adds records on a cf-bounce subdomain only, so existing mail (MX) is untouched.

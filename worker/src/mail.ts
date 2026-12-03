@@ -81,7 +81,7 @@ export function htmlFor(e: Enquiry, opts: MailOptions): string {
 <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#1b1727;">${preheader}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#1b1727" style="background:#1b1727;"><tr><td align="center" style="padding:20px 10px;">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" bgcolor="#0b0910" style="width:100%;max-width:600px;background:#0b0910;border:1px solid #2a2438;">
-<tr><td bgcolor="#000000" style="background:#000000;padding:14px 20px;border-bottom:1px solid #2a2438;"><a href="https://aurarush.org" style="text-decoration:none;"><img src="${esc(opts.logoUrl)}" width="180" alt="AuraRush" style="display:block;border:0;width:180px;max-width:100%;height:auto;font:bold 22px ${FONT};color:#f6f4f9;"></a></td></tr>
+<tr><td bgcolor="#0f0f0f" style="background:#0f0f0f;padding:0;border-bottom:1px solid #2a2438;"><a href="https://aurarush.org" style="text-decoration:none;"><img src="${esc(opts.logoUrl)}" width="246" alt="AuraRush" style="display:block;border:0;width:246px;max-width:100%;height:auto;font:bold 22px ${FONT};color:#f6f4f9;"></a></td></tr>
 <tr><td style="padding:28px 24px 8px 24px;">
 <p style="margin:0 0 8px;font:bold 11px ${FONT};letter-spacing:1px;text-transform:uppercase;color:#b9a3e3;">New enquiry</p>
 <h1 style="margin:0 0 6px;font:bold 24px/1.25 ${FONT};color:#f6f4f9;">${esc(e.company)}: ${esc(e.interest)}</h1>
