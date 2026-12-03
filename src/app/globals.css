@@ -175,6 +175,10 @@ html {
 .link { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 0.25em; }
 .link:hover { text-decoration-color: currentColor; }
 
+/* Cookie notice: one short rise and fade on arrival. It is visible without the animation, so nothing hides if it does not run. */
+.cookie-in { animation: cookie-in 420ms var(--ease-out) both; }
+@keyframes cookie-in { from { opacity: 0; transform: translateY(12px); } }
+
 .nav-link { display: inline-flex; min-height: 44px; align-items: center; gap: 0.25rem; font-size: 0.9375rem; font-weight: 500; color: var(--ink); }
 .nav-link:hover, .nav-link[aria-current="page"] { text-decoration: underline; text-underline-offset: 0.5em; text-decoration-thickness: 2px; text-decoration-color: var(--accent); }
 
@@ -207,6 +211,18 @@ a:hover > .card-arrow, a:hover .card-arrow { transform: translate(2px, -2px); }
 .frame-bar { display: flex; align-items: center; gap: 0.5rem; border-bottom: 1px solid var(--line); background: var(--paper); padding: 0.5rem 0.75rem; font-size: 0.75rem; color: var(--muted); }
 .frame-dots { display: flex; gap: 5px; }
 .frame-dots span { width: 9px; height: 9px; border-radius: 999px; background: var(--line-strong); }
+
+/* Home film: the glow and border follow the film's colour and beat. brand-film.tsx sets the three variables
+   while it plays: --film-rgb is "r g b", --film-power is 0 to 1, --film-lift is 0 to 1 on each beat.
+   The defaults match the poster frame, so it looks the same before play. */
+.film-stage { --film-rgb: 141 82 166; --film-power: 0.4; --film-lift: 0; position: relative; isolation: isolate; }
+.film-glow, .film-glow-edge { position: absolute; z-index: -1; pointer-events: none; border-radius: 1.5rem; background: rgb(var(--film-rgb)); will-change: opacity, transform; }
+.film-glow { inset: -6% -8%; filter: blur(56px); opacity: calc(var(--film-power) * 0.7); transform: scale(calc(1 + var(--film-lift) * 0.05)); }
+.film-glow-edge { inset: -2px; filter: blur(14px); opacity: calc(var(--film-power) * 0.8); }
+.film-border { border-color: rgb(var(--film-rgb) / calc(0.28 + var(--film-power) * 0.62)); }
+@media (max-width: 640px) {
+  .film-glow { inset: -5% -6%; filter: blur(40px); }
+}
 
 /* Funnel engine */
 .engine-line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.4s var(--ease-out) 0.2s forwards; }
@@ -263,14 +279,17 @@ a:hover > .card-arrow, a:hover .card-arrow { transform: translate(2px, -2px); }
     var(--surface);
 }
 
-/* Home hero phone: crossfades through client sites, floats gently */
-.phone-slide { opacity: 0; animation: phone-fade var(--cycle, 20s) infinite; }
+/* Home hero phone: crossfades through client sites, floats gently.
+   Five sites at 7 s each make one 35 s cycle, so every turn is 20% of it, with 0.8 s fades (2.3%).
+   The burst keyframes below keep their old real-time lengths on the same cycle. If the number of sites or
+   the 7 s in phone-showcase.tsx changes, these percentages need working out again. */
+.phone-slide { opacity: 0; animation: phone-fade var(--cycle, 35s) infinite; }
 .phone-slide:first-child { opacity: 1; }
 @keyframes phone-fade {
   0% { opacity: 0; }
-  4% { opacity: 1; }
+  2.3% { opacity: 1; }
   20% { opacity: 1; }
-  24% { opacity: 0; }
+  22.3% { opacity: 0; }
   100% { opacity: 0; }
 }
 .phone-float { transform: rotate(5deg); animation: phone-bob 7s ease-in-out infinite; }
@@ -287,30 +306,31 @@ a:hover > .card-arrow, a:hover .card-arrow { transform: translate(2px, -2px); }
   filter: blur(10px) saturate(1.6);
   -webkit-mask: radial-gradient(closest-side, transparent 66%, #000 72%, #000 80%, transparent 88%);
   mask: radial-gradient(closest-side, transparent 66%, #000 72%, #000 80%, transparent 88%);
-  animation: burst-ring var(--cycle, 20s) cubic-bezier(0.12, 0.9, 0.3, 1) infinite;
+  animation: burst-ring var(--cycle, 35s) cubic-bezier(0.12, 0.9, 0.3, 1) infinite;
 }
 .burst-ring-2 { filter: blur(22px) saturate(1.8); animation-name: burst-ring-2; }
 .burst-flash {
   width: 460px; height: 460px; margin: -230px 0 0 -230px;
   background: radial-gradient(closest-side, #fff, rgba(245, 197, 24, 0.75) 30%, rgba(222, 47, 75, 0.45) 60%, transparent);
-  animation: burst-flash var(--cycle, 20s) ease-out infinite;
+  animation: burst-flash var(--cycle, 35s) ease-out infinite;
 }
+/* The ring opens over 4 s, the second ring over 5.2 s and the flash over 1.4 s, as they did on the old 20 s cycle. */
 @keyframes burst-ring {
   0% { opacity: 0; transform: scale(0.5) rotate(0deg); }
-  1% { opacity: 1; }
-  12% { opacity: 0.9; }
-  20%, 100% { opacity: 0; transform: scale(7.5) rotate(70deg); }
+  0.57% { opacity: 1; }
+  6.86% { opacity: 0.9; }
+  11.43%, 100% { opacity: 0; transform: scale(7.5) rotate(70deg); }
 }
 @keyframes burst-ring-2 {
-  0%, 1.2% { opacity: 0; transform: scale(0.4) rotate(0deg); }
-  2.5% { opacity: 0.9; }
-  16% { opacity: 0.7; }
-  26%, 100% { opacity: 0; transform: scale(9) rotate(-60deg); }
+  0%, 0.69% { opacity: 0; transform: scale(0.4) rotate(0deg); }
+  1.43% { opacity: 0.9; }
+  9.14% { opacity: 0.7; }
+  14.86%, 100% { opacity: 0; transform: scale(9) rotate(-60deg); }
 }
 @keyframes burst-flash {
   0% { opacity: 0; transform: scale(0.5); }
-  0.8% { opacity: 1; }
-  7%, 100% { opacity: 0; transform: scale(3.4); }
+  0.46% { opacity: 1; }
+  4%, 100% { opacity: 0; transform: scale(3.4); }
 }
 
 /* Giant scrolling words */

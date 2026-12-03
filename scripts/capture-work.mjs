@@ -1,7 +1,7 @@
 // Captures desktop and phone screenshots of the live client sites for the case studies.
 // Drives the Microsoft Edge that ships with Windows (no browser download), then converts to WebP.
 // Usage: node scripts/capture-work.mjs [slug ...]
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { chromium } from "playwright-core";
 import sharp from "sharp";
@@ -19,9 +19,11 @@ const targets = Object.entries(sites).filter(([slug]) => wanted.length === 0 || 
 
 const DESKTOP = { width: 1440, height: 900 };
 const PHONE = { width: 390, height: 844 };
+// Chromium paints at most 16384 device pixels in one screenshot, and a taller one repeats the top of the page.
+// The phone is shot at 2x, so its limit is 8192 CSS pixels.
 const TOUR = {
   desktop: { width: 1100, maxSourceHeight: 7000 },
-  phone: { width: 480, maxSourceHeight: 10000 },
+  phone: { width: 480, maxSourceHeight: 8000 },
 };
 const MANIFEST = join("src", "data", "tour-sizes.json");
 const manifest = existsSync(MANIFEST) ? JSON.parse(readFileSync(MANIFEST, "utf8")) : {};
@@ -68,7 +70,8 @@ try {
   for (const [slug, url] of targets) {
     const out = join("public", "work", slug);
     mkdirSync(out, { recursive: true });
-    for (const file of readdirSync(out)) rmSync(join(out, file), { force: true });
+    // Replace only what this script writes. The folder also holds logo.webp (capture-logos.mjs) and the home page phone clip.
+    for (const file of ["desktop.webp", "mobile.webp", "tour-desktop.webp", "tour-phone.webp"]) rmSync(join(out, file), { force: true });
     console.log(`Capturing ${slug}`);
 
     for (const mode of ["desktop", "phone"]) {

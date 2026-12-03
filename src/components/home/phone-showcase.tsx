@@ -1,13 +1,15 @@
 import Image from "next/image";
+import { PhoneVideo } from "@/components/home/phone-video";
 import { getPublishedWork } from "@/data/work";
 
 /**
- * A tilted phone that cycles through our clients' real sites. Pure CSS crossfade (see `.phone-slide`),
- * so it needs no JavaScript and shows the first site under reduced motion.
+ * A tilted phone that cycles through our clients' real sites. The crossfade is pure CSS (see `.phone-slide`), so the
+ * stills run without JavaScript and the first one stays under reduced motion. Each still is the first frame of a
+ * recorded scroll through the live site, which `PhoneVideo` plays on top when it can.
  */
 export function PhoneShowcase() {
   const work = getPublishedWork();
-  const slide = 4; // seconds each site stays on screen
+  const slide = 7; // seconds each site stays on screen. The recorded clips are cut to this length.
   const total = work.length * slide;
 
   return (
@@ -24,19 +26,20 @@ export function PhoneShowcase() {
         ))}
       </div>
       <div className="phone-float rounded-[44px] border border-white/20 bg-[#1a1426] p-3 shadow-[0_50px_120px_-30px_rgba(162,59,140,0.7)]">
-        <div className="relative aspect-[9/19] overflow-hidden rounded-[34px] bg-black">
+        <div className="relative isolate aspect-[9/19] overflow-hidden rounded-[34px] bg-black">
           {work.map((study, index) => (
-            <Image
-              key={study.slug}
-              src={study.frames.mobile}
-              alt={index === 0 ? `${study.client} website on a phone. The phone cycles through our clients' sites.` : ""}
-              width={640}
-              height={1386}
-              sizes="320px"
-              priority={index === 0}
-              className="phone-slide absolute inset-0 size-full object-cover object-top"
-              style={{ animationDelay: `${index * slide}s` }}
-            />
+            <div key={study.slug} className="phone-slide absolute inset-0" style={{ animationDelay: `${index * slide}s` }}>
+              <Image
+                src={study.phoneClip?.poster ?? study.frames.mobile}
+                alt={index === 0 ? `${study.client} website on a phone. The phone cycles through our clients' sites.` : ""}
+                width={640}
+                height={1386}
+                sizes="320px"
+                priority={index === 0}
+                className="size-full object-cover object-top"
+              />
+              {study.phoneClip ? <PhoneVideo src={study.phoneClip.src} startsAt={index * slide} seconds={slide} /> : null}
+            </div>
           ))}
         </div>
       </div>
