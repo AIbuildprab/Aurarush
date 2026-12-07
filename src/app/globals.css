@@ -336,9 +336,8 @@ a:hover > .card-arrow, a:hover .card-arrow { transform: translate(2px, -2px); }
 /* On phones the hero phone sits under the text: keep it still and keep the colour burst small and behind it. */
 @media (max-width: 639px) {
   .phone-float { animation: none; transform: rotate(3deg); }
-  .burst-ring, .burst-ring-2, .burst-flash { scale: 0.5; mix-blend-mode: normal; }
-  .burst-ring { filter: blur(14px); }
-  .burst-ring-2 { filter: blur(20px); }
+  /* The blurred, blended colour rings are the costliest paint on the page, so phones skip them. */
+  .burst-ring, .burst-ring-2, .burst-flash { display: none; }
 }
 /* Keep each slide (and its video) on its own GPU layer so the crossfade never repaints the clip. */
 .phone-slide { will-change: opacity; transform: translateZ(0); }
@@ -392,7 +391,12 @@ a:hover > .card-arrow, a:hover .card-arrow { transform: translate(2px, -2px); }
 @media (max-width: 767px) {
   .aurora-right { display: none; }
   .aurora-ribbon { filter: blur(28px); }
+  /* Keep the colour, drop the endless drift and the slow spinning logo: they repaint blurred layers for nothing. */
+  .aurora-left, .flower-spin { animation: none; }
 }
+
+/* Sections below the first screen skip layout and paint until they are near the viewport. */
+.defer-paint { content-visibility: auto; contain-intrinsic-size: auto 720px; }
 
 .word-mask { display: inline-block; overflow: hidden; padding-bottom: 0.12em; vertical-align: bottom; line-height: 1.15; }
 .word-inner { display: inline-block; animation: word-up 0.8s var(--ease-out) both; }

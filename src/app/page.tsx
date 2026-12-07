@@ -165,7 +165,7 @@ export default function HomePage() {
       </section>
 
       {/* Services */}
-      <section className="section" aria-labelledby="services-title">
+      <section className="section defer-paint" aria-labelledby="services-title">
         <div className="container-wide">
           <SectionHeader
             id="services-title"
@@ -180,7 +180,7 @@ export default function HomePage() {
       </section>
 
       {/* Work */}
-      <section className="section border-y border-line bg-surface" aria-labelledby="work-title">
+      <section className="section defer-paint border-y border-line bg-surface" aria-labelledby="work-title">
         <div className="container-wide">
           <SectionHeader
             id="work-title"
@@ -194,7 +194,7 @@ export default function HomePage() {
       </section>
 
       {/* How we work */}
-      <section className="section" aria-labelledby="how-title">
+      <section className="section defer-paint" aria-labelledby="how-title">
         <div className="container-wide">
           <SectionHeader
             id="how-title"
