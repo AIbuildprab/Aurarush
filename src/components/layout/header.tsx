@@ -97,7 +97,7 @@ export function Header() {
 
   return (
     <header id="top" className="sticky top-0 z-40 border-b border-line bg-paper/90 backdrop-blur-md">
-      <div className="container-wide flex h-[72px] items-center justify-between gap-6">
+      <div className="container-wide flex h-16 items-center justify-between gap-3 lg:h-[72px] lg:gap-6">
         <Link href="/" aria-label="AuraRush home" className="shrink-0">
           <Logo />
         </Link>
@@ -153,8 +153,8 @@ export function Header() {
           </Dropdown>
         </nav>
 
-        <div className="flex items-center gap-3">
-          <BookCall className="hidden !min-h-11 lg:inline-flex" />
+        <div className="flex items-center gap-1 lg:gap-3">
+          <BookCall className="!min-h-10 !rounded-full !px-4 !text-[0.9375rem] lg:!min-h-11 lg:!rounded-md lg:!px-5 lg:!text-base" />
           <CustomerLogin className="hidden !min-h-11 lg:inline-flex" />
           <Dialog.Root open={mobileOpen} onOpenChange={(open) => setMobilePath(open ? pathname : null)}>
             <Dialog.Trigger asChild>
@@ -168,7 +168,7 @@ export function Header() {
             </Dialog.Trigger>
             <Dialog.Portal>
               <Dialog.Overlay className="fixed inset-0 z-50 bg-black/60" />
-              <Dialog.Content className="fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col overflow-y-auto bg-paper p-6 shadow-2xl">
+              <Dialog.Content className="fixed inset-0 z-50 flex w-full flex-col overflow-y-auto bg-paper p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
                 <div className="flex items-center justify-between">
                   <Dialog.Title className="sr-only">Menu</Dialog.Title>
                   <Dialog.Description className="sr-only">Site navigation</Dialog.Description>
@@ -181,7 +181,7 @@ export function Header() {
                 </div>
                 <nav aria-label="Mobile" className="mt-6 grid">
                   <details className="group border-t border-line">
-                    <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between font-display text-2xl [&::-webkit-details-marker]:hidden">
+                    <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between font-display text-3xl font-semibold tracking-tight [&::-webkit-details-marker]:hidden">
                       Services
                       <ChevronDown className="size-5 transition-transform group-open:rotate-180" aria-hidden="true" />
                     </summary>
@@ -197,8 +197,9 @@ export function Header() {
                     </ul>
                   </details>
                   {[...navigation.primary.filter((link) => link.href !== "/services"), ...companyLinks].map((link) => (
-                    <Link key={link.href} href={link.href} className="flex min-h-14 items-center justify-between border-t border-line font-display text-2xl">
+                    <Link key={link.href} href={link.href} className="flex min-h-16 items-center justify-between border-t border-line font-display text-3xl font-semibold tracking-tight">
                       {link.label}
+                      <ArrowUpRight className="size-5 text-muted" aria-hidden="true" />
                     </Link>
                   ))}
                 </nav>

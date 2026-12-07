@@ -65,7 +65,7 @@ export default function HomePage() {
               <span className="sm:hidden">Leicester agency · UK and Canada</span>
               <span className="hidden sm:inline">Leicester agency · Working across the UK and Canada</span>
             </p>
-            <h1 id="hero-title" className="h1 mt-4 sm:mt-6 lg:mt-[min(2rem,3svh)]">
+            <h1 id="hero-title" className="h1 mt-4 max-md:!text-[3.25rem] sm:mt-6 lg:mt-[min(2rem,3svh)]">
               Get found.
               <br />
               <span className="serif-accent text-[#f5a53c]">Get chosen.</span>
@@ -75,7 +75,7 @@ export default function HomePage() {
             <p className="lead mt-4 max-w-[52ch] !text-[#e1dbee] sm:mt-6 lg:mt-[min(2rem,3svh)]">
               We build your website and run your marketing, then show you what it earns. In plain English.
             </p>
-            <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center lg:mt-[min(2.5rem,4svh)]">
+            <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-4 lg:mt-[min(2.5rem,4svh)]">
               <BookCall />
               <Link href="/work" className="btn btn-secondary">See our work</Link>
             </div>
@@ -202,7 +202,7 @@ export default function HomePage() {
             aside={<Link className="btn btn-text" href="/how-we-work">Details <ArrowRight className="arrow-x size-4" aria-hidden="true" /></Link>}
           />
           <Reveal>
-            <ol className="relative mt-8 grid grid-cols-2 gap-x-5 gap-y-8 sm:mt-12 md:gap-10 lg:grid-cols-4">
+            <ol className="relative mt-8 grid grid-cols-1 gap-x-5 gap-y-8 sm:mt-12 sm:grid-cols-2 md:gap-10 lg:grid-cols-4">
               <div aria-hidden="true" className="absolute top-5 right-10 left-10 hidden h-px bg-line-strong lg:block" />
               {howWeWork.map((step, index) => (
                 <li key={step.title} className="relative">

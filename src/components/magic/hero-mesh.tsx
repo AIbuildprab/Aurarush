@@ -32,7 +32,7 @@ export function HeroMesh() {
         grainMixer={0.1}
         grainOverlay={0.06}
         speed={reduced ? 0 : 0.35}
-        className="absolute inset-0 size-full opacity-90"
+        className="absolute inset-0 size-full opacity-90 max-md:opacity-55"
         style={{ width: "100%", height: "100%" }}
       />
       {/* Veil: keeps the left (text) side calm and fades into the page below. */}

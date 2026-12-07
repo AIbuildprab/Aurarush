@@ -6,7 +6,7 @@ import { BookCall } from "@/components/layout/book-call";
 import { useConsent } from "@/hooks/useConsent";
 
 /**
- * A "Book a call" bar pinned to the bottom of the screen on phones, where the header button is hidden.
+ * A "Book a call" bar pinned to the bottom of the screen on phones, so the call to action stays in reach below the header pill.
  * It stays out of the way: not on the contact page, not while the cookie notice is showing,
  * and on the home page only after the hero (which has its own button) has scrolled away.
  */
